@@ -1,0 +1,42 @@
+<div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h1><i class="fas fa-sign-in-alt"></i> Crée un compte StudyPartner</h1>
+        <p>Accédez à votre espace d'étude collaboratif</p>
+      </div>
+
+      <form class="login-form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="nom">nom</label>
+          <div class="input-with-icon">
+            <i class="fas fa-user-plus"></i>
+            <input type="text" id="nom" class="form-control" placeholder="alex" required [(ngModel)]="nom" name="nom">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" class="form-control" placeholder="votre@email.com" required [(ngModel)]="email" name="email">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="motDePasse" class="form-control" placeholder="••••••••" required [(ngModel)]="motDePasse" name="motDePasse">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <i class="fas fa-sign-in-alt"></i> Se connecter
+        </button>
+
+        <div class="signup-link">
+          vous avez deja un compte ? <a href="#"><i class="fas fa-user-plus"></i> Se connecter</a>
+        </div>
+      </form>
+    </div>
+  </div>

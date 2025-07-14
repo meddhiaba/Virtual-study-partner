@@ -1,0 +1,313 @@
+/* Styles généraux du conteneur */
+.fiches-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.fiches-container h2 {
+  color: #03045E;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* Section des actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 2rem;
+}
+
+/* État vide */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+}
+
+.empty-state i {
+  font-size: 3rem;
+  color: #90E0EF;
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+}
+
+/* Grille des fiches */
+.fiches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Carte de fiche individuelle */
+.fiche-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.fiche-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* En-tête de la fiche */
+.fiche-header {
+  padding: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fiche-header h3 {
+  margin: 0;
+  color: #03045E;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Styles des types de fiches */
+.fiche-type {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.type-document { background: #CAF0F8; color: #0077B6; }
+.type-image { background: #E0F7FA; color: #00838F; }
+.type-video { background: #E3F2FD; color: #1565C0; }
+.type-pdf { background: #FFEBEE; color: #C62828; }
+.type-autre { background: #F3E5F5; color: #7B1FA2; }
+
+/* Contenu de la fiche */
+.fiche-content {
+  padding: 1rem;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  background: #f9f9f9;
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 160px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.video-icon, 
+.pdf-icon, 
+.default-icon {
+  font-size: 3rem;
+  color: #90E0EF;
+}
+
+/* Actions de la fiche */
+.fiche-actions {
+  display: flex;
+  padding: 0.75rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.fiche-actions button {
+  flex: 1;
+  padding: 0.5rem;
+  margin: 0 0.25rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-view {
+  background: #CAF0F8;
+  color: #0077B6;
+}
+
+.btn-view:hover {
+  background: #90E0EF;
+}
+
+.btn-delete {
+  background: #FFEBEE;
+  color: #C62828;
+}
+
+.btn-delete:hover {
+  background: #FFCDD2;
+}
+
+/* Pied de page de la fiche */
+.fiche-footer {
+  padding: 0.5rem 1rem;
+  background: #f9f9f9;
+  text-align: right;
+}
+
+.fiche-footer small {
+  color: #666;
+  font-size: 0.75rem;
+}
+
+/* Bouton principal */
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  background: #0077B6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover {
+  background: #03045E;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-header {
+  margin-bottom: 1.5rem;
+}
+
+.modal-body {
+  margin-bottom: 1.5rem;
+}
+
+.content-item {
+  margin-bottom: 1rem;
+}
+
+.content-item img {
+  max-width: 100%;
+  max-height: 400px;
+  display: block;
+  margin: 0 auto;
+}
+
+.content-item video {
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+.content-item iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+}
+
+.btn-download {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #0077B6;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+/* Message d'erreur */
+.error-message {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #FFEBEE;
+  color: #C62828;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fiches-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .fiches-container {
+    padding: 0.5rem;
+  }
+
+  .fiches-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .actions {
+    justify-content: center !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .content-item iframe {
+    height: 300px;
+  }
+}

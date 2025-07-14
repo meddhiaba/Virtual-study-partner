@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyPartner - Votre partenaire d'études en ligne</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+  
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <header>
+          <h1>Partenaire d'Études Virtuel</h1>
+          <p class="subtitle">Étudiez plus intelligemment — trouvez votre partenaire idéal en ligne</p>
+          <div class="cta-container">
+            <a class="btn primary" [routerLink]="['/public-fiches']"><i class="fas fa-rocket"></i> Commencer</a>
+            <a class="btn secondary" [routerLink]="['/apropos']"><i class="fas fa-play-circle"></i> Notre Mission</a>
+          </div>
+        </header>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Étudiants collaborant en ligne" class="hero-img">
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2 class="section-title">Nos Fonctionnalités Clés</h2>
+      <p class="section-subtitle">Découvrez comment StudyPartner révolutionne votre façon d'apprendre</p>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-people-arrows"></i>
+          </div>
+          <h3>Appairage Intelligent</h3>
+          <p>Notre algorithme avancé analyse vos centres d'intérêt, votre niveau d'étude et votre style d'apprentissage pour vous connecter avec le partenaire idéal.</p>
+          <ul class="feature-benefits">
+            <li>Basé sur vos matières préférées</li>
+            <li>Adapté à votre rythme</li>
+            <li>Compatibilité de personnalité</li>
+          </ul>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3>Chat en Temps Réel</h3>
+          <p>Collaborez instantanément avec des outils intégrés pour partager des notes, des fichiers et des ressources éducatives.</p>
+          <ul class="feature-benefits">
+            <li>Messagerie instantanée sécurisée</li>
+            <li>Partage de documents</li>
+            <li>Tableau blanc virtuel</li>
+          </ul>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Suivi de Progression</h3>
+          <p>Visualisez vos progrès et ceux de votre partenaire avec des statistiques détaillées et des rappels personnalisés.</p>
+          <ul class="feature-benefits">
+            <li>Graphiques de progression</li>
+            <li>Objectifs personnalisés</li>
+            <li>Rappels d'étude</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="steps-section">
+      <h2 class="section-title">Comment ça marche</h2>
+      <p class="section-subtitle">Trouvez votre partenaire d'étude en 3 étapes simples</p>
+      
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3><i class="fas fa-user-edit"></i> Créez votre profil</h3>
+            <p>Remplissez vos informations académiques, vos centres d'intérêt et vos disponibilités pour que nous puissions vous trouver le partenaire parfait.</p>
+            <img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Création de profil" class="step-image">
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3><i class="fas fa-heart"></i> Trouvez votre match</h3>
+            <p>Notre système vous propose les partenaires les plus compatibles avec vos critères d'étude et votre personnalité.</p>
+            <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Matching" class="step-image">
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3><i class="fas fa-book-open"></i> Commencez à étudier</h3>
+            <p>Connectez-vous et utilisez nos outils collaboratifs pour des sessions productives et motivantes.</p>
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Étude en ligne" class="step-image">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <h2 class="section-title">Témoignages</h2>
+      <p class="section-subtitle">Ce que nos utilisateurs disent de nous</p>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Marie D." class="testimonial-avatar">
+          <div class="testimonial-content">
+            <p>StudyPartner m'a aidé à trouver quelqu'un avec qui réviser pour mes examens de droit. Nos sessions sont devenues indispensables!</p>
+            <div class="testimonial-author">Marie D., Étudiante en Droit</div>
+            <div class="testimonial-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Thomas L." class="testimonial-avatar">
+          <div class="testimonial-content">
+            <p>En tant qu'étudiant en médecine, trouver un partenaire avec le même emploi du temps chargé était crucial. Merci StudyPartner!</p>
+            <div class="testimonial-author">Thomas L., Étudiant en Médecine</div>
+            <div class="testimonial-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sophie M." class="testimonial-avatar">
+          <div class="testimonial-content">
+            <p>Le tableau blanc partagé a révolutionné notre façon de travailler les mathématiques ensemble à distance.</p>
+            <div class="testimonial-author">Sophie M., Étudiante en Ingénierie</div>
+            <div class="testimonial-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <h2 class="section-title">Questions Fréquentes</h2>
+      <p class="section-subtitle">Trouvez des réponses à vos questions</p>
+      
+      <div class="faq-container">
+        <div class="faq-item">
+          <button class="faq-question">
+            <i class="fas fa-question-circle"></i> Comment StudyPartner trouve-t-il mon partenaire idéal?
+          </button>
+          <div class="faq-answer">
+            <p>Notre algorithme avancé prend en compte plusieurs facteurs : vos matières étudiées, votre niveau académique, vos disponibilités, votre style d'apprentissage (visuel, auditif, kinesthésique) et même vos centres d'intérêt extra-scolaires pour une compatibilité optimale. Nous utilisons également des techniques de machine learning pour améliorer continuellement nos suggestions.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <i class="fas fa-shield-alt"></i> Est-ce que StudyPartner est sécurisé?
+          </button>
+          <div class="faq-answer">
+            <p>Absolument. Nous utilisons un chiffrement de bout en bout pour toutes les communications, ne partageons jamais vos données personnelles avec des tiers, et offrons des outils de modération pour signaler tout comportement inapproprié. De plus, vous contrôlez totalement quelles informations sont visibles par les autres utilisateurs.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <i class="fas fa-mobile-alt"></i> Puis-je utiliser StudyPartner sur mobile?
+          </button>
+          <div class="faq-answer">
+            <p>Oui! StudyPartner est disponible sur iOS et Android, avec une application optimisée pour les sessions d'étude mobiles, y compris les notifications pour vos rendez-vous d'étude et la synchronisation en temps réel de vos notes. Toutes les fonctionnalités principales sont accessibles depuis votre smartphone ou tablette.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="final-cta">
+      <h2>Prêt à révolutionner votre façon d'étudier?</h2>
+      <p>Rejoignez des milliers d'étudiants qui améliorent leurs résultats grâce à StudyPartner</p>
+      <button class="btn primary large" [routerLink]="['/login']"><i class="fas fa-user-plus"></i> S'inscrire maintenant</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <div class="logo"><i class="fas fa-graduation-cap"></i> StudyPartner</div>
+        <p>Votre compagnon d'études intelligent depuis 2023</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <div class="link-column">
+          <h4>Produit</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Fonctionnalités</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Tarifs</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Applications</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Nouveautés</a></li>
+          </ul>
+        </div>
+        
+        <div class="link-column">
+          <h4>Ressources</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Tutoriels</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Centre d'aide</a></li>
+          </ul>
+        </div>
+        
+        <div class="link-column">
+          <h4>Entreprise</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> À propos</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Carrières</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Presse</a></li>
+          </ul>
+        </div>
+        
+        <div class="link-column">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Confidentialité</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Conditions</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Cookies</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Licences</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="copyright">
+        <i class="far fa-copyright"></i> 2023 StudyPartner. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+</html>

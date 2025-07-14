@@ -1,0 +1,129 @@
+<div class="flashcard-container">
+  <div class="header">
+    <h2>Mes Sets de Flashcards</h2>
+    <button (click)="openCreateSetModal()" class="btn-primary">
+      <i class="fas fa-plus"></i> Nouveau Set
+    </button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-spinner">
+      <i class="fas fa-spinner fa-spin"></i> Chargement...
+    </div>
+  } @else if (sets.length === 0) {
+    <div class="empty-state">
+      <i class="fas fa-layer-group"></i>
+      <p>Vous n'avez pas encore de sets de flashcards</p>
+      <button (click)="openCreateSetModal()" class="btn-primary">
+        Créer mon premier set
+      </button>
+    </div>
+  } @else {
+    <div class="sets-grid">
+      @for (set of sets; track set.id) {
+        <div class="set-card">
+          <div class="set-header">
+            <h3>{{ set.title }}</h3>
+            <span class="card-count">
+              {{ set._count?.flashcards || set.flashcards.length }} cartes
+            </span>
+          </div>
+          
+          <div class="preview-cards">
+            @for (card of set.flashcards | slice:0:3; track card.id) {
+              <div class="preview-card">
+                <div class="question">{{ card.question }}</div>
+              </div>
+            }
+          </div>
+          
+          <div class="set-actions">
+    <button (click)="startReview(set.id)" class="btn-review">
+      <i class="fas fa-book-open"></i> Réviser
+    </button>
+    <button (click)="openCreateCardModal(set.id)" class="btn-add-card">
+      <i class="fas fa-plus"></i> Ajouter une carte
+    </button>
+    <button (click)="deleteSet(set.id, $event)" class="btn-delete">
+      <i class="fas fa-trash"></i>
+    </button>
+  </div>
+        </div>
+        
+      }
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+    </div>
+  }
+</div>
+
+<!-- Modal pour créer un nouveau set -->
+@if (showCreateSetModal) {
+  <div class="modal-overlay">
+    <div class="modal">
+      <h3>Créer un nouveau set</h3>
+      <form (ngSubmit)="createSet()">
+        <div class="form-group">
+          <label for="setTitle">Titre du set</label>
+          <input 
+            id="setTitle" 
+            type="text" 
+            [(ngModel)]="newSetTitle" 
+            name="setTitle" 
+            required
+            placeholder="Ex: Vocabulaire Anglais"
+          >
+        </div>
+        <div class="modal-actions">
+          <button type="button" (click)="closeModal()" class="btn-cancel">Annuler</button>
+          <button type="submit" class="btn-primary" [disabled]="!newSetTitle">
+            Créer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Modal pour créer une nouvelle carte -->
+@if (showCreateCardModal) {
+  <div class="modal-overlay">
+    <div class="modal">
+      <h3>Ajouter une nouvelle carte</h3>
+      <form (ngSubmit)="createCard()">
+        <div class="form-group">
+          <label for="cardQuestion">Question</label>
+          <input 
+            id="cardQuestion" 
+            type="text" 
+            [(ngModel)]="newCard.question" 
+            name="cardQuestion" 
+            required
+            placeholder="Ex: Comment dit-on 'Bonjour' en anglais?"
+          >
+        </div>
+        <div class="form-group">
+          <label for="cardAnswer">Réponse</label>
+          <input 
+            id="cardAnswer" 
+            type="text" 
+            [(ngModel)]="newCard.answer" 
+            name="cardAnswer" 
+            required
+            placeholder="Ex: Hello"
+          >
+        </div>
+        <div class="modal-actions">
+          <button type="button" (click)="closeModal()" class="btn-cancel">Annuler</button>
+          <button type="submit" class="btn-primary" [disabled]="!newCard.question || !newCard.answer">
+            Ajouter
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

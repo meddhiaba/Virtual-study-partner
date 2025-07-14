@@ -1,0 +1,23 @@
+# Node / Angular / React / Laravel
+node_modules/
+dist/
+build/
+.env
+vendor/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Uploads et fichiers lourds
+*.zip
+*.exe
+*.pdf
+*.pptx
+*.mp4
+*.mp3
+*.

@@ -1,0 +1,120 @@
+<div class="public-fiches-container">
+  <div class="header">
+    <h2>Fiches Publiques</h2>
+    <div class="filters">
+      <div class="search-bar">
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm" 
+          (input)="filterFiches()" 
+          placeholder="Rechercher des fiches..."
+        >
+        <i class="fas fa-search"></i>
+      </div>
+      <!-- <select [(ngModel)]="selectedType" (change)="filterFiches()">
+        <option value="all">Tous les types</option>
+        <option value="document">Document</option>
+        <option value="image">Image</option>
+        <option value="video">Vidéo</option>
+        <option value="pdf">PDF</option>
+        <option value="link">Lien</option>
+      </select> -->
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <i class="fas fa-spinner fa-spin"></i> Chargement des fiches publiques...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && filteredFiches.length === 0" class="empty-state">
+    <i class="fas fa-book-open"></i>
+    <p>Aucune fiche publique disponible</p>
+    <button *ngIf="searchTerm || selectedType !== 'all'" (click)="searchTerm=''; selectedType='all'; filterFiches()" class="btn-primary">
+      Réinitialiser les filtres
+    </button>
+  </div>
+
+  <div *ngIf="filteredFiches.length > 0" class="fiches-grid">
+  <div class="fiche-card" *ngFor="let fiche of filteredFiches; trackBy: trackById" (click)="openModal(fiche)">
+      <div class="fiche-header">
+        <h3>{{ fiche.titre }}</h3>
+        <span class="fiche-type" [ngClass]="getTypeClass(fiche.type)">
+          {{ getTypeLabel(fiche.type) }}
+        </span>
+      </div>
+      <div class="fiche-preview">
+        {{ getPreviewContent(fiche) }}
+      </div>
+      <div class="fiche-footer">
+        <small>Créée par {{ fiche.userId }}</small>
+        <button class="btn-view" >
+          <i class="fas fa-eye"></i> Voir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showModal && selectedFiche" class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="close-modal" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal-header">
+        <h3>{{ selectedFiche.titre }}</h3>
+        <span class="fiche-type" [ngClass]="getTypeClass(selectedFiche.type)">
+          {{ getTypeLabel(selectedFiche.type) }}
+        </span>
+      </div>
+
+      <div class="modal-body">
+        <div *ngIf="selectedFiche.contenus?.length > 0; else noContent">
+          <div class="content-item" *ngFor="let content of selectedFiche.contenus">
+            <ng-container [ngSwitch]="content.type">
+              <ng-container *ngSwitchCase="'IMAGE'">
+                <a [href]="baseUrl + content.media?.url" target="_blank">
+                  <img [src]="baseUrl + content.media?.url" alt="Image de la fiche">
+                </a>
+              </ng-container>
+
+              <ng-container *ngSwitchCase="'VIDEO'">
+                <a [href]="baseUrl + content.media?.url" target="_blank">
+                  <video controls>
+                    <source [src]="baseUrl + content.media?.url" [type]="content.media?.type">
+                    Votre navigateur ne supporte pas la vidéo.
+                  </video>
+                </a>
+              </ng-container>
+
+              <ng-container *ngSwitchCase="'PDF'">
+                <a [href]="baseUrl + content.media?.url" target="_blank">
+                  <iframe [src]="baseUrl + content.media?.url" frameborder="0"></iframe>
+                </a>
+                <a [href]="baseUrl + content.media?.url" target="_blank" download class="btn-download">
+                  <i class="fas fa-download"></i> Télécharger le PDF
+                </a>
+              </ng-container>
+
+              <ng-container *ngSwitchDefault>
+                <div class="text-content">
+                  {{ content.text || "Contenu non disponible" }}
+                </div>
+              </ng-container>
+            </ng-container>
+          </div>
+        </div>
+        <ng-template #noContent>
+          <p class="no-content">Cette fiche ne contient aucun élément.</p>
+        </ng-template>
+      </div>
+
+      <div class="modal-footer">
+        <small>Créée par {{ selectedFiche.userId }}</small>
+      </div>
+    </div>
+  </div>
+</div>

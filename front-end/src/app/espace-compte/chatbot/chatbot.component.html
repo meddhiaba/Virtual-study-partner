@@ -1,0 +1,36 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h2><i class="fas fa-robot"></i> StudyPartner Assistant</h2>
+    <p>Posez vos questions sur vos cours et révisions</p>
+  </div>
+
+  <div class="chat-messages" #messageContainer>
+    @for (message of messages; track $index) {
+        <div class="message" [class.user]="message.isUser">
+      <div class="message-content">
+        <div class="message-text">{{ message.text }}</div>
+        <div class="message-time">{{ message.timestamp | date:'HH:mm' }}</div>
+      </div>
+    </div>
+    }
+    
+  </div>
+
+  <div class="chat-input">
+    <input 
+      type="text" 
+      [(ngModel)]="userMessage" 
+      (keyup.enter)="sendMessage()" 
+      placeholder="Tapez votre message..." 
+      [disabled]="isLoading"
+    >
+    <button (click)="sendMessage()" [disabled]="!userMessage || isLoading">
+        @if (!isLoading) {
+            <i class="fas fa-paper-plane"></i>
+        }
+        @if (isLoading) {
+            <i class="fas fa-spinner fa-spin"></i>
+        }
+    </button>
+  </div>
+</div>
