@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phase 3 — Productivity Platform (2026-11-28)
+- Added `supabase/migrations/0002_productivity_modules_rls.sql` for `projects`, `goals`, `goal_milestones`, `tasks`, `subtasks`, `calendar_events`, `focus_sessions`, `habits`, and `habit_logs` with workspace RLS.
+- Implemented domain calculations (`calculateGoalProgress`, `calculateHabitStreak`, `detectScheduleConflicts`, `formatDurationSeconds`) in `src/lib/productivity/calculations.ts` with unit tests (`tests/unit/productivity.test.ts`).
+- Implemented Zod-validated Server Actions (`src/actions/productivity.ts`) and interactive pages for `/tasks`, `/calendar`, `/focus`, `/habits`, and `/goals`.
+
 ### Phase 2 — Premium Frontend & Onboarding (2026-11-28)
 - Defined centralized VSP 2.0 design tokens (`#7464E9`, `#10131C`, `#F8FAFC`, `Inter`, `JetBrains Mono`) in `src/app/globals.css` and `docs/DESIGN_SYSTEM.md`.
 - Added `ThemeProvider` (`next-themes`), `MotionConfig reducedMotion="user"`, `Sonner`, and accessible UI primitives (`button`, `input`, `card`, `badge`).
