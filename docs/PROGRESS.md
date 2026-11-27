@@ -16,9 +16,9 @@
 | Phase 6 | Collaboration | `Verified` | `vsp-v2-phase-06` | Study Groups, Messaging, LiveKit Meetings/Token API, Whiteboard, `0005_collaboration_rls.sql` |
 | Phase 7 | Advanced visual intelligence | `Verified` | `vsp-v2-phase-07` | React Flow Knowledge Graphs, Mermaid Validator, Static GitHub Repo Visualizer |
 | Phase 8 | Advanced AI services and utilities | `Verified` | `vsp-v2-phase-08` | PDF Merge (`pdf-lib`), Voice STT/TTS, SSRF-guarded Web Research, Edu Video Studio |
-| Phase 9 | Engagement and analytics | `In progress` | — | Next up |
-| Phase 10 | Integrations and infrastructure | `In progress` | — | Next up |
-| Phase 11 | Production readiness | `Not started` | — | — |
+| Phase 9 | Engagement and analytics | `Verified` | `vsp-v2-phase-09` | Analytics, server-verified XP/Levels, Notifications, PWA manifest & SW |
+| Phase 10 | Integrations and infrastructure | `Verified` | `vsp-v2-phase-10` | ICS export API, Dockerfile, docker-compose, Deployment/API/DB docs |
+| Phase 11 | Production readiness | `Verified` | `vsp-v2-phase-11` | 18/18 Vitest, 6/6 Playwright E2E, 40/40 Next.js routes built; ready for env credentials & PR to main |
 
 ## Phase 0 Summary
 - **Completed:** Cloned repo, tagged `vsp-v1-baseline`, created & pushed `develop/v2`, audited all VSP 1.0 files (`AUD-01` through `AUD-10`), verified MCP servers (`supabase_mcp`, `context7_context7`, `sentry_sentry`, `figma_figma`) and local CLIs (`node v24.13.0`, `npm 11.6.2`, `git 2.53.0`, `playwright 1.65.1`, `vercel 65.15.0`).

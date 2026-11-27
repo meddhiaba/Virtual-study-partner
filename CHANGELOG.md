@@ -4,6 +4,13 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phases 9–11 — Engagement, Integrations, Infrastructure & Production Readiness (2026-11-28)
+- Added `supabase/migrations/0007_engagement_analytics_integrations_rls.sql` for `notifications`, `push_subscriptions`, `user_achievements`, and `external_integrations` with RLS.
+- Implemented server-verified gamification XP/leveling (`src/lib/gamification/xp.ts`), `/analytics`, `/notifications`, PWA `src/app/manifest.ts`, and `public/sw.js`.
+- Implemented RFC 5545 ICS calendar export (`src/lib/integrations/ics.ts`, `/api/integrations/ics`), `Dockerfile`, and `docker-compose.yml`.
+- Completed `README.md`, `docs/DEPLOYMENT.md`, `docs/DATABASE.md`, `docs/API.md`, `docs/TESTING.md`, and `docs/phases/phase-09-11.md`.
+- Verified full suite: `typecheck`, `lint`, `vitest run` (18/18), `next build` (40/40 routes), and `playwright test` (6/6).
+
 ### Phases 7 & 8 — Visual Intelligence, PDF Utilities, Voice, Research & Video (2026-11-28)
 - Added `supabase/migrations/0006_visual_and_jobs_rls.sql` for `knowledge_graphs`, `generated_diagrams`, and `background_jobs` with workspace RLS.
 - Implemented SSRF guard, GitHub URL parser, and Mermaid validator (`src/lib/security/url-guard.ts`) with unit tests (`tests/unit/visual-and-security.test.ts`).
