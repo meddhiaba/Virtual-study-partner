@@ -14,10 +14,10 @@
 | Phase 4 | Knowledge and learning platform | `Verified` | `vsp-v2-phase-04` | Notes, Courses, Flashcards (ts-fsrs), Interactive Quizzes, Documents Library |
 | Phase 5 | Centralized AI intelligence | `Verified` | `vsp-v2-phase-05` | Vercel AI SDK, Gemini router, RAG pgvector migration, `/api/ai/chat`, `/ai` hub |
 | Phase 6 | Collaboration | `Verified` | `vsp-v2-phase-06` | Study Groups, Messaging, LiveKit Meetings/Token API, Whiteboard, `0005_collaboration_rls.sql` |
-| Phase 7 | Advanced visual intelligence | `In progress` | — | Next up |
-| Phase 8 | Advanced AI services and utilities | `In progress` | — | Next up |
-| Phase 9 | Engagement and analytics | `Not started` | — | — |
-| Phase 10 | Integrations and infrastructure | `Not started` | — | — |
+| Phase 7 | Advanced visual intelligence | `Verified` | `vsp-v2-phase-07` | React Flow Knowledge Graphs, Mermaid Validator, Static GitHub Repo Visualizer |
+| Phase 8 | Advanced AI services and utilities | `Verified` | `vsp-v2-phase-08` | PDF Merge (`pdf-lib`), Voice STT/TTS, SSRF-guarded Web Research, Edu Video Studio |
+| Phase 9 | Engagement and analytics | `In progress` | — | Next up |
+| Phase 10 | Integrations and infrastructure | `In progress` | — | Next up |
 | Phase 11 | Production readiness | `Not started` | — | — |
 
 ## Phase 0 Summary

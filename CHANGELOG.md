@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phases 7 & 8 — Visual Intelligence, PDF Utilities, Voice, Research & Video (2026-11-28)
+- Added `supabase/migrations/0006_visual_and_jobs_rls.sql` for `knowledge_graphs`, `generated_diagrams`, and `background_jobs` with workspace RLS.
+- Implemented SSRF guard, GitHub URL parser, and Mermaid validator (`src/lib/security/url-guard.ts`) with unit tests (`tests/unit/visual-and-security.test.ts`).
+- Built `/visuals` (React Flow + Mermaid), `/github` + `/api/github/analyze`, `/tools/pdf` (`pdf-lib`), `/voice`, `/research`, and `/video`.
+
 ### Phase 6 — Collaboration (2026-11-28)
 - Added `supabase/migrations/0005_collaboration_rls.sql` for `study_groups`, `group_memberships`, `conversations`, `messages`, `meetings`, `resource_shares`, and `whiteboards` with workspace RLS.
 - Implemented `/api/livekit/token` server-side meeting authorization endpoint.
