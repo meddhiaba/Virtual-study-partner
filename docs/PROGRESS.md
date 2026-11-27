@@ -13,9 +13,9 @@
 | Phase 3 | Productivity platform | `Verified` | `vsp-v2-phase-03` | Tasks/Kanban, Calendar conflict detection, Focus Pomodoro, Habits/Streaks, Goals/Milestones |
 | Phase 4 | Knowledge and learning platform | `Verified` | `vsp-v2-phase-04` | Notes, Courses, Flashcards (ts-fsrs), Interactive Quizzes, Documents Library |
 | Phase 5 | Centralized AI intelligence | `Verified` | `vsp-v2-phase-05` | Vercel AI SDK, Gemini router, RAG pgvector migration, `/api/ai/chat`, `/ai` hub |
-| Phase 6 | Collaboration | `In progress` | — | Next up |
-| Phase 7 | Advanced visual intelligence | `Not started` | — | — |
-| Phase 8 | Advanced AI services and utilities | `Not started` | — | — |
+| Phase 6 | Collaboration | `Verified` | `vsp-v2-phase-06` | Study Groups, Messaging, LiveKit Meetings/Token API, Whiteboard, `0005_collaboration_rls.sql` |
+| Phase 7 | Advanced visual intelligence | `In progress` | — | Next up |
+| Phase 8 | Advanced AI services and utilities | `In progress` | — | Next up |
 | Phase 9 | Engagement and analytics | `Not started` | — | — |
 | Phase 10 | Integrations and infrastructure | `Not started` | — | — |
 | Phase 11 | Production readiness | `Not started` | — | — |

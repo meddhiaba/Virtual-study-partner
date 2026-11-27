@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phase 6 — Collaboration (2026-11-28)
+- Added `supabase/migrations/0005_collaboration_rls.sql` for `study_groups`, `group_memberships`, `conversations`, `messages`, `meetings`, `resource_shares`, and `whiteboards` with workspace RLS.
+- Implemented `/api/livekit/token` server-side meeting authorization endpoint.
+- Built `/groups`, `/messages`, `/meetings`, and `/whiteboard` (interactive canvas with PNG export).
+
 ### Phase 5 — Centralized AI Intelligence (2026-11-28)
 - Added `supabase/migrations/0004_ai_and_rag_rls.sql` with `document_chunks` (`vector(768)` + HNSW index + `match_document_chunks` RPC), `ai_conversations`, `ai_messages`, `ai_usage_logs`, and `ai_quotas`.
 - Implemented centralized AI pipeline (`src/services/ai/pipeline.ts`), RAG chunker (`src/services/ai/rag.ts`), and authenticated streaming Route Handler (`src/app/api/ai/chat/route.ts`) using Vercel AI SDK (`ai@^6`, `@ai-sdk/google@^3`).
