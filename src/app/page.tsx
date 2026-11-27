@@ -1,69 +1,158 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Calendar,
+  CheckSquare,
+  Layers,
+  Sparkles,
+  Users,
+  ShieldCheck,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 
-export default function Home() {
+const CAPABILITIES = [
+  {
+    icon: CheckSquare,
+    title: "Unified Productivity",
+    description:
+      "Tasks, Kanban boards, Pomodoro focus sessions, habit streaks, and milestone-driven goals connected in one workspace.",
+  },
+  {
+    icon: Layers,
+    title: "Knowledge & FSRS Learning",
+    description:
+      "Rich-text notes, course chapters, private document library, interactive quizzes, and science-backed FSRS spaced repetition.",
+  },
+  {
+    icon: Sparkles,
+    title: "Centralized AI Intelligence",
+    description:
+      "Streaming assistant, document RAG with citations, study planner, and natural-language scheduling with approval gates.",
+  },
+  {
+    icon: Calendar,
+    title: "Smart Time Blocking",
+    description:
+      "Daily, weekly, and monthly views with conflict detection, course assignment sync, and Google Calendar / ICS support.",
+  },
+  {
+    icon: Users,
+    title: "Real-Time Collaboration",
+    description:
+      "Study groups, role-based permissions, live messaging, LiveKit video meetings, and synchronized whiteboards.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Security by Design",
+    description:
+      "Supabase Row-Level Security on every table, private signed-URL storage, Zod validation, and strict workspace isolation.",
+  },
+];
+
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-40 border-b border-border bg-surface/85 backdrop-blur-xs">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-2.5 font-semibold">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+              V2
+            </span>
+            <span className="text-base tracking-tight">Virtual Study Partner</span>
+          </Link>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
+            <Link href="/login">
+              <Button variant="ghost" size="sm">
+                Sign in
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button size="sm">Get started</Button>
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+
+      {/* Hero */}
+      <main className="flex-1">
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <div className="max-w-3xl space-y-6">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground">
+              <span className="h-2 w-2 rounded-full bg-primary" />
+              VSP 2.0 — Personal &amp; Team Workspaces
+            </p>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              Plan smarter. Learn faster. Achieve more.
+            </h1>
+            <p className="text-lg text-muted-foreground sm:text-xl leading-relaxed">
+              A unified productivity, spaced-repetition learning, and real-time collaboration
+              platform built for students, professionals, independent learners, and teams.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link href="/register">
+                <Button size="lg" className="gap-2">
+                  Start your workspace
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href="/login">
+                <Button variant="outline" size="lg">
+                  Sign in to VSP 2.0
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Capabilities Grid */}
+        <section className="border-t border-border bg-surface/50 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-10 max-w-2xl space-y-2">
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                Every workflow connected, zero clutter
+              </h2>
+              <p className="text-muted-foreground">
+                Tasks feed your calendar, documents power your flashcards, and AI respects your
+                workspace permissions.
+              </p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {CAPABILITIES.map((cap) => {
+                const Icon = cap.icon;
+                return (
+                  <Card key={cap.title} className="bg-surface">
+                    <CardHeader className="pb-2">
+                      <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/12 text-primary">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <CardTitle>{cap.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {cap.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span>Virtual Study Partner 2.0</span>
+          <span>Plan smarter. Learn faster. Achieve more.</span>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -4,6 +4,13 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phase 2 — Premium Frontend & Onboarding (2026-11-28)
+- Defined centralized VSP 2.0 design tokens (`#7464E9`, `#10131C`, `#F8FAFC`, `Inter`, `JetBrains Mono`) in `src/app/globals.css` and `docs/DESIGN_SYSTEM.md`.
+- Added `ThemeProvider` (`next-themes`), `MotionConfig reducedMotion="user"`, `Sonner`, and accessible UI primitives (`button`, `input`, `card`, `badge`).
+- Built responsive `AppShell` (`src/components/layouts/app-shell.tsx`) with collapsible sidebar, workspace switcher, breadcrumbs, quick-create, contextual AI drawer, and instant `⌘K` `CommandPalette`.
+- Built Landing Page (`/`), Auth screens (`/login`, `/register`, `/forgot-password`), Onboarding (`/onboarding` + `src/actions/onboarding.ts`), `/dashboard`, and `/settings`.
+- Verified responsive rendering across `375px`, `768px`, `1024px`, `1440px`, and `1920px` via Playwright (`6 passed`).
+
 ### Phase 1 — Next.js Foundation (2026-11-28)
 - Removed legacy Angular 18 and Express 5 directories on `develop/v2` (preserved at `vsp-v1-baseline`).
 - Initialized Next.js 16.4.6 App Router with strict TypeScript, Tailwind CSS v4, and `src/` architecture.
