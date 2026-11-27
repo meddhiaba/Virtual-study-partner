@@ -8,8 +8,8 @@
 | Phase | Title | Status | Checkpoint Tag | Notes |
 |---|---|---|---|---|
 | Phase 0 | Repository audit & environment preparation | `Verified` | `vsp-v2-phase-00` | Audit, PRD, Architecture, Security, Migration, Tools, AGENTS.md completed |
-| Phase 1 | Next.js foundation | `Not started` | — | Next up |
-| Phase 2 | Premium frontend and onboarding | `Not started` | — | — |
+| Phase 1 | Next.js foundation | `Verified` | `vsp-v2-phase-01` | Next.js 16.4.6 App Router, strict TS, Tailwind v4, Supabase SSR/RLS migration, Vitest, CI |
+| Phase 2 | Premium frontend and onboarding | `In progress` | — | Next up |
 | Phase 3 | Productivity platform | `Not started` | — | — |
 | Phase 4 | Knowledge and learning platform | `Not started` | — | — |
 | Phase 5 | Centralized AI intelligence | `Not started` | — | — |

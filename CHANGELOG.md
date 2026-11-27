@@ -4,6 +4,14 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phase 1 — Next.js Foundation (2026-11-28)
+- Removed legacy Angular 18 and Express 5 directories on `develop/v2` (preserved at `vsp-v1-baseline`).
+- Initialized Next.js 16.4.6 App Router with strict TypeScript, Tailwind CSS v4, and `src/` architecture.
+- Added Zod environment validation (`src/lib/env.ts`), security headers (`next.config.ts`), and `.env.example`.
+- Implemented Supabase SSR/Browser/Admin clients, auth middleware, PKCE callback (`/auth/callback`), healthcheck (`/api/health`), and Zod-validated Auth Server Actions (`src/actions/auth.ts`).
+- Created foundational PostgreSQL + pgvector + RLS migration (`supabase/migrations/0001_foundation_workspaces_rls.sql`).
+- Configured Vitest (`vitest.config.ts`) and GitHub Actions CI (`.github/workflows/ci.yml`).
+
 ### Phase 0 — Repository Audit & Environment Preparation (2026-11-28)
 - Preserved VSP 1.0 baseline at tag `vsp-v1-baseline` (`c6d7397`).
 - Created `develop/v2` branch for VSP 2.0 transformation.
