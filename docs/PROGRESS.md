@@ -11,8 +11,8 @@
 | Phase 1 | Next.js foundation | `Verified` | `vsp-v2-phase-01` | Next.js 16.4.6 App Router, strict TS, Tailwind v4, Supabase SSR/RLS migration, Vitest, CI |
 | Phase 2 | Premium frontend and onboarding | `Verified` | `vsp-v2-phase-02` | Design tokens, AppShell, CommandPalette, Landing, Auth, Onboarding, 6/6 Playwright E2E passed |
 | Phase 3 | Productivity platform | `Verified` | `vsp-v2-phase-03` | Tasks/Kanban, Calendar conflict detection, Focus Pomodoro, Habits/Streaks, Goals/Milestones |
-| Phase 4 | Knowledge and learning platform | `In progress` | — | Next up |
-| Phase 5 | Centralized AI intelligence | `Not started` | — | — |
+| Phase 4 | Knowledge and learning platform | `Verified` | `vsp-v2-phase-04` | Notes, Courses, Flashcards (ts-fsrs), Interactive Quizzes, Documents Library |
+| Phase 5 | Centralized AI intelligence | `In progress` | — | Next up |
 | Phase 6 | Collaboration | `Not started` | — | — |
 | Phase 7 | Advanced visual intelligence | `Not started` | — | — |
 | Phase 8 | Advanced AI services and utilities | `Not started` | — | — |

@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phase 4 — Knowledge & Learning Platform (2026-11-28)
+- Added `supabase/migrations/0003_knowledge_learning_rls.sql` for `courses`, `course_chapters`, `notes`, `documents`, `flashcard_decks`, `flashcards`, `flashcard_reviews`, `quizzes`, `quiz_questions`, and `quiz_attempts` with workspace RLS.
+- Integrated `ts-fsrs` (`src/lib/learning/fsrs.ts`) and deterministic quiz grading (`src/lib/learning/quiz-scoring.ts`) with unit tests (`tests/unit/learning.test.ts`).
+- Built `/notes`, `/courses`, `/flashcards`, `/quizzes`, and `/documents` workspaces.
+
 ### Phase 3 — Productivity Platform (2026-11-28)
 - Added `supabase/migrations/0002_productivity_modules_rls.sql` for `projects`, `goals`, `goal_milestones`, `tasks`, `subtasks`, `calendar_events`, `focus_sessions`, `habits`, and `habit_logs` with workspace RLS.
 - Implemented domain calculations (`calculateGoalProgress`, `calculateHabitStreak`, `detectScheduleConflicts`, `formatDurationSeconds`) in `src/lib/productivity/calculations.ts` with unit tests (`tests/unit/productivity.test.ts`).
