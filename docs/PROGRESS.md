@@ -1,0 +1,26 @@
+# VSP 2.0 Implementation Progress (`docs/PROGRESS.md`)
+
+**Active Branch:** `develop/v2`  
+**Baseline Tag:** `vsp-v1-baseline` (`c6d739732305976b6c3cbac5c619e4e89d8297f2`)
+
+## Phase Status Overview
+
+| Phase | Title | Status | Checkpoint Tag | Notes |
+|---|---|---|---|---|
+| Phase 0 | Repository audit & environment preparation | `Verified` | `vsp-v2-phase-00` | Audit, PRD, Architecture, Security, Migration, Tools, AGENTS.md completed |
+| Phase 1 | Next.js foundation | `Not started` | — | Next up |
+| Phase 2 | Premium frontend and onboarding | `Not started` | — | — |
+| Phase 3 | Productivity platform | `Not started` | — | — |
+| Phase 4 | Knowledge and learning platform | `Not started` | — | — |
+| Phase 5 | Centralized AI intelligence | `Not started` | — | — |
+| Phase 6 | Collaboration | `Not started` | — | — |
+| Phase 7 | Advanced visual intelligence | `Not started` | — | — |
+| Phase 8 | Advanced AI services and utilities | `Not started` | — | — |
+| Phase 9 | Engagement and analytics | `Not started` | — | — |
+| Phase 10 | Integrations and infrastructure | `Not started` | — | — |
+| Phase 11 | Production readiness | `Not started` | — | — |
+
+## Phase 0 Summary
+- **Completed:** Cloned repo, tagged `vsp-v1-baseline`, created & pushed `develop/v2`, audited all VSP 1.0 files (`AUD-01` through `AUD-10`), verified MCP servers (`supabase_mcp`, `context7_context7`, `sentry_sentry`, `figma_figma`) and local CLIs (`node v24.13.0`, `npm 11.6.2`, `git 2.53.0`, `playwright 1.65.1`, `vercel 65.15.0`).
+- **Remaining Blockers:** `gh` CLI and `supabase` CLI not installed locally; `vercel-plugin_vercel` MCP requires user sign-in; live Supabase project activation / `.env` keys will be needed for live DB execution (will use SQL migrations + Supabase MCP or local env).
+- **Next Priorities:** Phase 1 — Initialize Next.js App Router, strict TypeScript, Tailwind CSS, shadcn/ui, Supabase SSR clients, env validation, Auth & Workspaces SQL migrations with RLS, Vitest + GitHub Actions CI.
