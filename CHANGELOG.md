@@ -4,6 +4,12 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phase 5 — Centralized AI Intelligence (2026-11-28)
+- Added `supabase/migrations/0004_ai_and_rag_rls.sql` with `document_chunks` (`vector(768)` + HNSW index + `match_document_chunks` RPC), `ai_conversations`, `ai_messages`, `ai_usage_logs`, and `ai_quotas`.
+- Implemented centralized AI pipeline (`src/services/ai/pipeline.ts`), RAG chunker (`src/services/ai/rag.ts`), and authenticated streaming Route Handler (`src/app/api/ai/chat/route.ts`) using Vercel AI SDK (`ai@^6`, `@ai-sdk/google@^3`).
+- Built `/ai` workspace with mode switching (Assistant, Study Planner, Quiz Gen, Flashcard Gen, Coach, NL Scheduling).
+- Added unit tests (`tests/unit/ai-pipeline.test.ts`).
+
 ### Phase 4 — Knowledge & Learning Platform (2026-11-28)
 - Added `supabase/migrations/0003_knowledge_learning_rls.sql` for `courses`, `course_chapters`, `notes`, `documents`, `flashcard_decks`, `flashcards`, `flashcard_reviews`, `quizzes`, `quiz_questions`, and `quiz_attempts` with workspace RLS.
 - Integrated `ts-fsrs` (`src/lib/learning/fsrs.ts`) and deterministic quiz grading (`src/lib/learning/quiz-scoring.ts`) with unit tests (`tests/unit/learning.test.ts`).
