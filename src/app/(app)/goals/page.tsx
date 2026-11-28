@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Target, Plus, CheckSquare, Square } from "lucide-react";
+import { Target, Plus, CheckSquare, Square, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { calculateGoalProgress } from "@/lib/productivity/calculations";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 interface GoalItem {
   id: string;
@@ -16,7 +18,7 @@ interface GoalItem {
 }
 
 export default function GoalsPage() {
-  const [goals, setGoals] = useState<GoalItem[]>([]);
+  const [goals, setGoals] = usePersistentState<GoalItem[]>("vsp2:goals", []);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<GoalItem["category"]>("academic");
   const [milestoneInputs, setMilestoneInputs] = useState<Record<string, string>>({});
@@ -29,6 +31,12 @@ export default function GoalsPage() {
       ...prev,
     ]);
     setTitle("");
+    toast.success("Goal created");
+  };
+
+  const deleteGoal = (goalId: string) => {
+    setGoals((prev) => prev.filter((g) => g.id !== goalId));
+    toast.success("Goal deleted");
   };
 
   const addMilestone = (goalId: string) => {
@@ -113,7 +121,17 @@ export default function GoalsPage() {
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between gap-2">
                     <CardTitle>{goal.title}</CardTitle>
-                    <Badge>{goal.category}</Badge>
+                    <div className="flex items-center gap-1.5">
+                      <Badge>{goal.category}</Badge>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => deleteGoal(goal.id)}
+                        aria-label="Delete goal"
+                      >
+                        <Trash2 className="h-4 w-4 text-error" />
+                      </Button>
+                    </div>
                   </div>
                   <div className="mt-2 space-y-1">
                     <div className="flex justify-between text-xs text-muted-foreground">

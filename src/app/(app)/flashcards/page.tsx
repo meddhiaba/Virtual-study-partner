@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Layers, Plus, RotateCw } from "lucide-react";
+import { Layers, Plus, RotateCw, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import {
   type FlashcardFsrsState,
   type ReviewRating,
 } from "@/lib/learning/fsrs";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 interface CardEntry {
   id: string;
@@ -21,7 +23,7 @@ interface CardEntry {
 }
 
 export default function FlashcardsPage() {
-  const [cards, setCards] = useState<CardEntry[]>([]);
+  const [cards, setCards] = usePersistentState<CardEntry[]>("vsp2:flashcards", []);
   const [front, setFront] = useState("");
   const [back, setBack] = useState("");
   const [reviewIndex, setReviewIndex] = useState<number | null>(null);
@@ -41,13 +43,24 @@ export default function FlashcardsPage() {
     ]);
     setFront("");
     setBack("");
+    toast.success("Flashcard added");
+  };
+
+  const deleteCard = (id: string) => {
+    setCards((prev) => prev.filter((c) => c.id !== id));
+    toast.success("Flashcard deleted");
   };
 
   const rateCard = (rating: ReviewRating) => {
     if (reviewIndex === null) return;
     const card = cards[reviewIndex];
     if (!card) return;
-    const updated = scheduleFlashcardReview(card.fsrs, rating, new Date());
+    const restoredFsrs: FlashcardFsrsState = {
+      ...card.fsrs,
+      due: new Date(card.fsrs.due),
+      last_review: card.fsrs.last_review ? new Date(card.fsrs.last_review) : undefined,
+    };
+    const updated = scheduleFlashcardReview(restoredFsrs, rating, new Date());
     setCards((prev) =>
       prev.map((c, i) => (i === reviewIndex ? { ...c, fsrs: updated } : c))
     );
@@ -56,6 +69,7 @@ export default function FlashcardsPage() {
       setReviewIndex(reviewIndex + 1);
     } else {
       setReviewIndex(null);
+      toast.success("Review session complete!");
     }
   };
 
@@ -156,8 +170,16 @@ export default function FlashcardsPage() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {cards.map((c) => (
                 <Card key={c.id}>
-                  <CardHeader className="pb-2">
+                  <CardHeader className="flex flex-row items-start justify-between pb-2">
                     <CardTitle className="text-sm">{c.front}</CardTitle>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteCard(c.id)}
+                      aria-label="Delete flashcard"
+                    >
+                      <Trash2 className="h-3.5 w-3.5 text-error" />
+                    </Button>
                   </CardHeader>
                   <CardContent className="text-xs text-muted-foreground space-y-1">
                     <p>{c.back}</p>

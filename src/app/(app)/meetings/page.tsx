@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Video, Plus, ShieldAlert } from "lucide-react";
+import { Video, Plus, ShieldAlert, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 interface MeetingRoom {
   id: string;
@@ -14,7 +16,7 @@ interface MeetingRoom {
 }
 
 export default function MeetingsPage() {
-  const [rooms, setRooms] = useState<MeetingRoom[]>([]);
+  const [rooms, setRooms] = usePersistentState<MeetingRoom[]>("vsp2:meetings", []);
   const [title, setTitle] = useState("");
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
@@ -35,6 +37,12 @@ export default function MeetingsPage() {
       ...prev,
     ]);
     setTitle("");
+    toast.success("Meeting room created");
+  };
+
+  const deleteMeeting = (id: string) => {
+    setRooms((prev) => prev.filter((r) => r.id !== id));
+    toast.success("Meeting room removed");
   };
 
   const joinRoom = async (roomName: string) => {
@@ -100,9 +108,19 @@ export default function MeetingsPage() {
             <Card key={r.id}>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-base">{r.title}</CardTitle>
-                <Badge variant="secondary" className="font-mono text-[10px]">
-                  {r.roomName}
-                </Badge>
+                <div className="flex items-center gap-1.5">
+                  <Badge variant="secondary" className="font-mono text-[10px]">
+                    {r.roomName}
+                  </Badge>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => deleteMeeting(r.id)}
+                    aria-label={`Delete ${r.title}`}
+                  >
+                    <Trash2 className="h-4 w-4 text-error" />
+                  </Button>
+                </div>
               </CardHeader>
               <CardContent>
                 <Button size="sm" onClick={() => joinRoom(r.roomName)}>

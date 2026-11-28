@@ -1,15 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Calendar as CalendarIcon, Plus, AlertTriangle } from "lucide-react";
+import { Calendar as CalendarIcon, Plus, AlertTriangle, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { detectScheduleConflicts, type EventInterval } from "@/lib/productivity/calculations";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 export default function CalendarPage() {
-  const [events, setEvents] = useState<EventInterval[]>([]);
+  const [events, setEvents] = usePersistentState<EventInterval[]>("vsp2:calendar", []);
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("2026-11-28");
   const [startTime, setStartTime] = useState("09:00");
@@ -41,6 +43,13 @@ export default function CalendarPage() {
       },
     ]);
     setTitle("");
+    toast.success("Event scheduled");
+  };
+
+  const deleteEvent = (id?: string) => {
+    if (!id) return;
+    setEvents((prev) => prev.filter((e) => e.id !== id));
+    toast.success("Event removed");
   };
 
   return (
@@ -122,10 +131,20 @@ export default function CalendarPage() {
               {events.map((ev) => (
                 <li key={ev.id} className="flex items-center justify-between py-3 text-sm">
                   <span className="font-medium">{ev.title}</span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {ev.starts_at.replace("T", " ").slice(0, 16)} &ndash;{" "}
-                    {ev.ends_at.slice(11, 16)}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {ev.starts_at.replace("T", " ").slice(0, 16)} &ndash;{" "}
+                      {ev.ends_at.slice(11, 16)}
+                    </span>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteEvent(ev.id)}
+                      aria-label={`Delete ${ev.title}`}
+                    >
+                      <Trash2 className="h-4 w-4 text-error" />
+                    </Button>
+                  </div>
                 </li>
               ))}
             </ul>

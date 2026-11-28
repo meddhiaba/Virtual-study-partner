@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { HelpCircle, Plus, CheckCircle2, XCircle } from "lucide-react";
+import { HelpCircle, Plus, CheckCircle2, XCircle, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { gradeQuizAttempt, type QuizGradeResult } from "@/lib/learning/quiz-scoring";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 interface LocalQuestion {
   id: string;
@@ -16,7 +18,7 @@ interface LocalQuestion {
 }
 
 export default function QuizzesPage() {
-  const [questions, setQuestions] = useState<LocalQuestion[]>([]);
+  const [questions, setQuestions] = usePersistentState<LocalQuestion[]>("vsp2:quizzes", []);
   const [prompt, setPrompt] = useState("");
   const [answer, setAnswer] = useState("");
   const [qType, setQType] = useState<LocalQuestion["question_type"]>("short_answer");
@@ -37,6 +39,12 @@ export default function QuizzesPage() {
     ]);
     setPrompt("");
     setAnswer("");
+    setResult(null);
+    toast.success("Question added");
+  };
+
+  const deleteQuestion = (id: string) => {
+    setQuestions((prev) => prev.filter((q) => q.id !== id));
     setResult(null);
   };
 
@@ -105,12 +113,22 @@ export default function QuizzesPage() {
                     <span>
                       {idx + 1}. {q.prompt}
                     </span>
-                    {result &&
-                      (graded ? (
-                        <CheckCircle2 className="h-4 w-4 text-success" />
-                      ) : (
-                        <XCircle className="h-4 w-4 text-error" />
-                      ))}
+                    <div className="flex items-center gap-1.5">
+                      {result &&
+                        (graded ? (
+                          <CheckCircle2 className="h-4 w-4 text-success" />
+                        ) : (
+                          <XCircle className="h-4 w-4 text-error" />
+                        ))}
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => deleteQuestion(q.id)}
+                        aria-label="Delete question"
+                      >
+                        <Trash2 className="h-3.5 w-3.5 text-error" />
+                      </Button>
+                    </div>
                   </div>
                   <Input
                     value={userAnswers[q.id] ?? ""}

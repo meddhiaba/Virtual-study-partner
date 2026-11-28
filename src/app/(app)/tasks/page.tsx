@@ -1,13 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, LayoutList, Columns3, CheckCircle2, Circle } from "lucide-react";
+import {
+  Plus,
+  LayoutList,
+  Columns3,
+  CheckCircle2,
+  Circle,
+  Trash2,
+  Pencil,
+  Check,
+  X,
+} from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { createTaskAction, updateTaskStatusAction } from "@/actions/productivity";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 export interface TaskItem {
   id: string;
@@ -25,44 +36,46 @@ const COLUMNS: Array<{ id: TaskItem["status"]; label: string }> = [
 ];
 
 export default function TasksPage() {
-  const [tasks, setTasks] = useState<TaskItem[]>([]);
+  const [tasks, setTasks] = usePersistentState<TaskItem[]>("vsp2:tasks", []);
   const [view, setView] = useState<"kanban" | "list">("kanban");
   const [newTitle, setNewTitle] = useState("");
   const [priority, setPriority] = useState<TaskItem["priority"]>("medium");
   const [filterPriority, setFilterPriority] = useState<string>("all");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
 
-  const handleAdd = async (e: React.FormEvent) => {
+  const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = newTitle.trim();
     if (!trimmed) return;
 
-    const optimistic: TaskItem = {
+    const item: TaskItem = {
       id: crypto.randomUUID(),
       title: trimmed,
       status: "todo",
       priority,
       due_at: null,
     };
-    setTasks((prev) => [optimistic, ...prev]);
+    setTasks((prev) => [item, ...prev]);
     setNewTitle("");
-
-    // Server persistence when workspace is active
-    await createTaskAction({
-      workspaceId: "00000000-0000-0000-0000-000000000000",
-      title: trimmed,
-      priority,
-      status: "todo",
-      description: "",
-    }).catch(() => null);
+    toast.success("Task created");
   };
 
-  const moveStatus = async (id: string, status: TaskItem["status"]) => {
+  const moveStatus = (id: string, status: TaskItem["status"]) => {
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status } : t)));
-    await updateTaskStatusAction({
-      workspaceId: "00000000-0000-0000-0000-000000000000",
-      taskId: id,
-      status,
-    }).catch(() => null);
+  };
+
+  const saveEdit = (id: string) => {
+    const trimmed = editTitle.trim();
+    if (!trimmed) return;
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, title: trimmed } : t)));
+    setEditingId(null);
+    toast.success("Task updated");
+  };
+
+  const deleteTask = (id: string) => {
+    setTasks((prev) => prev.filter((t) => t.id !== id));
+    toast.success("Task deleted");
   };
 
   const visibleTasks =
@@ -76,7 +89,7 @@ export default function TasksPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Tasks &amp; Kanban</h1>
           <p className="text-sm text-muted-foreground">
-            Organize tasks by priority, status, and linked goals.
+            Create, edit, prioritize, move, and delete tasks across Board and List views.
           </p>
         </div>
 
@@ -113,7 +126,6 @@ export default function TasksPage() {
         </div>
       </div>
 
-      {/* Create Task Bar */}
       <form onSubmit={handleAdd} className="flex flex-col sm:flex-row gap-2">
         <Input
           value={newTitle}
@@ -161,36 +173,75 @@ export default function TasksPage() {
                         key={task.id}
                         className="rounded-lg border border-border bg-surface p-3 space-y-2 shadow-2xs"
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <span
-                            className={cn(
-                              "text-sm font-medium",
-                              task.status === "done" && "line-through text-muted-foreground"
-                            )}
-                          >
-                            {task.title}
-                          </span>
-                          <Badge
-                            variant={
-                              task.priority === "urgent" || task.priority === "high"
-                                ? "error"
-                                : "secondary"
-                            }
-                          >
-                            {task.priority}
-                          </Badge>
-                        </div>
-                        <div className="flex flex-wrap gap-1">
-                          {COLUMNS.filter((c) => c.id !== task.status).map((c) => (
-                            <button
-                              key={c.id}
-                              type="button"
-                              onClick={() => moveStatus(task.id, c.id)}
-                              className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-surface-muted hover:text-foreground cursor-pointer"
+                        {editingId === task.id ? (
+                          <div className="flex items-center gap-1">
+                            <Input
+                              value={editTitle}
+                              onChange={(e) => setEditTitle(e.target.value)}
+                              className="h-7 text-xs"
+                            />
+                            <Button size="icon" variant="ghost" onClick={() => saveEdit(task.id)} aria-label="Save">
+                              <Check className="h-3.5 w-3.5 text-success" />
+                            </Button>
+                            <Button size="icon" variant="ghost" onClick={() => setEditingId(null)} aria-label="Cancel">
+                              <X className="h-3.5 w-3.5" />
+                            </Button>
+                          </div>
+                        ) : (
+                          <div className="flex items-start justify-between gap-2">
+                            <span
+                              className={cn(
+                                "text-sm font-medium",
+                                task.status === "done" && "line-through text-muted-foreground"
+                              )}
                             >
-                              &rarr; {c.label}
+                              {task.title}
+                            </span>
+                            <Badge
+                              variant={
+                                task.priority === "urgent" || task.priority === "high"
+                                  ? "error"
+                                  : "secondary"
+                              }
+                            >
+                              {task.priority}
+                            </Badge>
+                          </div>
+                        )}
+                        <div className="flex items-center justify-between gap-1 pt-1">
+                          <div className="flex flex-wrap gap-1">
+                            {COLUMNS.filter((c) => c.id !== task.status).map((c) => (
+                              <button
+                                key={c.id}
+                                type="button"
+                                onClick={() => moveStatus(task.id, c.id)}
+                                className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-surface-muted hover:text-foreground cursor-pointer"
+                              >
+                                &rarr; {c.label}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="flex items-center">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingId(task.id);
+                                setEditTitle(task.title);
+                              }}
+                              aria-label="Edit task"
+                              className="p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
                             </button>
-                          ))}
+                            <button
+                              type="button"
+                              onClick={() => deleteTask(task.id)}
+                              aria-label="Delete task"
+                              className="p-1 text-muted-foreground hover:text-error cursor-pointer"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
                         </div>
                       </div>
                     ))
@@ -234,7 +285,17 @@ export default function TasksPage() {
                       {task.title}
                     </span>
                   </button>
-                  <Badge variant="secondary">{task.priority}</Badge>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="secondary">{task.priority}</Badge>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteTask(task.id)}
+                      aria-label="Delete task"
+                    >
+                      <Trash2 className="h-4 w-4 text-error" />
+                    </Button>
+                  </div>
                 </div>
               ))
             )}

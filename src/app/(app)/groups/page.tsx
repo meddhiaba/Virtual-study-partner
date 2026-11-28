@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Users, Plus, Lock, Globe } from "lucide-react";
+import { Users, Plus, Lock, Globe, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 interface StudyGroup {
   id: string;
@@ -15,7 +17,7 @@ interface StudyGroup {
 }
 
 export default function GroupsPage() {
-  const [groups, setGroups] = useState<StudyGroup[]>([]);
+  const [groups, setGroups] = usePersistentState<StudyGroup[]>("vsp2:groups", []);
   const [name, setName] = useState("");
   const [visibility, setVisibility] = useState<"public" | "private">("private");
 
@@ -27,6 +29,12 @@ export default function GroupsPage() {
       ...prev,
     ]);
     setName("");
+    toast.success("Study group created");
+  };
+
+  const deleteGroup = (id: string) => {
+    setGroups((prev) => prev.filter((g) => g.id !== id));
+    toast.success("Study group deleted");
   };
 
   return (
@@ -74,14 +82,27 @@ export default function GroupsPage() {
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle>{g.name}</CardTitle>
-                  <Badge variant={g.visibility === "public" ? "success" : "secondary"} className="gap-1">
-                    {g.visibility === "public" ? (
-                      <Globe className="h-3 w-3" />
-                    ) : (
-                      <Lock className="h-3 w-3" />
-                    )}
-                    {g.visibility}
-                  </Badge>
+                  <div className="flex items-center gap-1">
+                    <Badge
+                      variant={g.visibility === "public" ? "success" : "secondary"}
+                      className="gap-1"
+                    >
+                      {g.visibility === "public" ? (
+                        <Globe className="h-3 w-3" />
+                      ) : (
+                        <Lock className="h-3 w-3" />
+                      )}
+                      {g.visibility}
+                    </Badge>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteGroup(g.id)}
+                      aria-label={`Delete ${g.name}`}
+                    >
+                      <Trash2 className="h-3.5 w-3.5 text-error" />
+                    </Button>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground">

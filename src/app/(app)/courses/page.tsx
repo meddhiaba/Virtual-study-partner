@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { BookOpen, Plus, CheckSquare, Square } from "lucide-react";
+import { BookOpen, Plus, CheckSquare, Square, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { calculateGoalProgress } from "@/lib/productivity/calculations";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 interface CourseItem {
   id: string;
@@ -16,7 +18,7 @@ interface CourseItem {
 }
 
 export default function CoursesPage() {
-  const [courses, setCourses] = useState<CourseItem[]>([]);
+  const [courses, setCourses] = usePersistentState<CourseItem[]>("vsp2:courses", []);
   const [title, setTitle] = useState("");
   const [code, setCode] = useState("");
   const [chapterInputs, setChapterInputs] = useState<Record<string, string>>({});
@@ -30,6 +32,12 @@ export default function CoursesPage() {
     ]);
     setTitle("");
     setCode("");
+    toast.success("Course created");
+  };
+
+  const deleteCourse = (courseId: string) => {
+    setCourses((prev) => prev.filter((c) => c.id !== courseId));
+    toast.success("Course deleted");
   };
 
   const addChapter = (courseId: string) => {
@@ -111,7 +119,17 @@ export default function CoursesPage() {
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between gap-2">
                     <CardTitle>{course.title}</CardTitle>
-                    {course.code && <Badge>{course.code}</Badge>}
+                    <div className="flex items-center gap-1.5">
+                      {course.code && <Badge>{course.code}</Badge>}
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => deleteCourse(course.id)}
+                        aria-label={`Delete ${course.title}`}
+                      >
+                        <Trash2 className="h-4 w-4 text-error" />
+                      </Button>
+                    </div>
                   </div>
                   <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
                     <span>Completion</span>

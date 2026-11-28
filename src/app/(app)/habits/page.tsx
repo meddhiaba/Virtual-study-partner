@@ -1,13 +1,15 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { Flame, Plus, Check } from "lucide-react";
+import { Flame, Plus, Check, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { calculateHabitStreak } from "@/lib/productivity/calculations";
 import { cn } from "@/lib/utils";
+import { usePersistentState } from "@/hooks/use-local-crud";
 
 interface HabitItem {
   id: string;
@@ -20,7 +22,7 @@ const getTodaySnapshot = () => new Date().toISOString().slice(0, 10);
 const getServerSnapshot = () => "";
 
 export default function HabitsPage() {
-  const [habits, setHabits] = useState<HabitItem[]>([]);
+  const [habits, setHabits] = usePersistentState<HabitItem[]>("vsp2:habits", []);
   const [title, setTitle] = useState("");
   const today = useSyncExternalStore(
     emptySubscribe,
@@ -36,9 +38,11 @@ export default function HabitsPage() {
       ...prev,
     ]);
     setTitle("");
+    toast.success("Habit created");
   };
 
   const toggleToday = (id: string) => {
+    if (!today) return;
     setHabits((prev) =>
       prev.map((h) => {
         if (h.id !== id) return h;
@@ -49,6 +53,11 @@ export default function HabitsPage() {
         };
       })
     );
+  };
+
+  const deleteHabit = (id: string) => {
+    setHabits((prev) => prev.filter((h) => h.id !== id));
+    toast.success("Habit deleted");
   };
 
   return (
@@ -82,8 +91,8 @@ export default function HabitsPage() {
           </Card>
         ) : (
           habits.map((h) => {
-            const doneToday = h.logs.includes(today);
-            const streak = calculateHabitStreak(h.logs, today);
+            const doneToday = Boolean(today && h.logs.includes(today));
+            const streak = today ? calculateHabitStreak(h.logs, today) : 0;
             return (
               <Card key={h.id}>
                 <CardContent className="flex items-center justify-between p-4">
@@ -94,15 +103,25 @@ export default function HabitsPage() {
                       {streak} day streak
                     </Badge>
                   </div>
-                  <Button
-                    size="icon"
-                    variant={doneToday ? "default" : "outline"}
-                    onClick={() => toggleToday(h.id)}
-                    aria-label={`Mark ${h.title} for today`}
-                    className={cn(doneToday && "bg-success hover:bg-success/90")}
-                  >
-                    <Check className="h-4 w-4" />
-                  </Button>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      size="icon"
+                      variant={doneToday ? "default" : "outline"}
+                      onClick={() => toggleToday(h.id)}
+                      aria-label={`Mark ${h.title} for today`}
+                      className={cn(doneToday && "bg-success hover:bg-success/90")}
+                    >
+                      <Check className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteHabit(h.id)}
+                      aria-label={`Delete ${h.title}`}
+                    >
+                      <Trash2 className="h-4 w-4 text-error" />
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             );
