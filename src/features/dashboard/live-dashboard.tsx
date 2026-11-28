@@ -54,12 +54,80 @@ export function LiveDashboardWidgets() {
   const [tasks, setTasks] = usePersistentState<TaskLike[]>("vsp2:tasks", []);
   const [events] = usePersistentState<EventLike[]>("vsp2:calendar", []);
   const [habits] = usePersistentState<HabitLike[]>("vsp2:habits", []);
-  const [goals] = usePersistentState<GoalLike[]>("vsp2:goals", []);
-  const [notes] = usePersistentState<unknown[]>("vsp2:notes", []);
-  const [cards] = usePersistentState<unknown[]>("vsp2:flashcards", []);
+  const [goals, setGoals] = usePersistentState<GoalLike[]>("vsp2:goals", []);
+  const [notes, setNotes] = usePersistentState<unknown[]>("vsp2:notes", []);
+  const [cards, setCards] = usePersistentState<unknown[]>("vsp2:flashcards", []);
   const [docs] = usePersistentState<unknown[]>("vsp2:documents", []);
   const [quickTask, setQuickTask] = useState("");
   const [aiPrompt, setAiPrompt] = useState("");
+
+  const isWorkspaceEmpty =
+    tasks.length === 0 && goals.length === 0 && habits.length === 0;
+
+  const loadSampleWorkspace = () => {
+    setTasks([
+      {
+        id: crypto.randomUUID(),
+        title: "Implement Raft leader election state machine",
+        status: "in_progress",
+        priority: "high",
+        due_at: null,
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Review Chapter 4: Vector Clocks & Lamport Timestamps",
+        status: "todo",
+        priority: "medium",
+        due_at: null,
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Complete 15 FSRS spaced-repetition cards",
+        status: "done",
+        priority: "low",
+        due_at: null,
+      },
+    ]);
+    setGoals([
+      {
+        id: crypto.randomUUID(),
+        title: "Master Distributed Systems Midterm",
+        category: "academic",
+        milestones: [
+          { completed: true },
+          { completed: true },
+          { completed: false },
+          { completed: false },
+        ],
+      },
+    ]);
+    setNotes([
+      {
+        id: crypto.randomUUID(),
+        title: "Raft Consensus Summary",
+        folder: "Distributed Systems",
+        tags: ["consensus"],
+        content: "# Raft\n- Leader Election\n- Log Replication\n- Safety",
+      },
+    ]);
+    setCards([
+      {
+        id: crypto.randomUUID(),
+        front: "What is a Raft term?",
+        back: "A logical clock monotonically increasing across elections.",
+        fsrs: {
+          due: new Date(),
+          stability: 0,
+          difficulty: 0,
+          scheduled_days: 0,
+          reps: 0,
+          lapses: 0,
+          state: 0,
+        },
+      },
+    ]);
+    toast.success("Sample study workspace loaded");
+  };
 
   const openTasks = tasks.filter((t) => t.status !== "done");
   const doneTasks = tasks.filter((t) => t.status === "done");
@@ -102,6 +170,17 @@ export function LiveDashboardWidgets() {
 
   return (
     <div className="space-y-6">
+      {isWorkspaceEmpty && (
+        <div className="elevated-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-sm">
+          <span className="text-muted-foreground">
+            Your workspace is fresh. Want to explore with realistic sample study data?
+          </span>
+          <Button size="sm" variant="outline" onClick={loadSampleWorkspace}>
+            Load Sample Workspace
+          </Button>
+        </div>
+      )}
+
       {/* Compact Momentum Strip (No giant boxy 0 cards) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Link
