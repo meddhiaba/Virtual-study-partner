@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   LayoutDashboard,
   CheckSquare,
@@ -84,6 +85,7 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
   const [activeWorkspaceId, setActiveWorkspaceId] = useState(
     workspaces[0]?.id ?? ""
   );
@@ -217,29 +219,39 @@ export function AppShell({
       </aside>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-50 flex lg:hidden bg-black/50"
-          onClick={() => setMobileOpen(false)}
-        >
-          <aside
-            className="w-64 bg-surface border-r border-border h-full flex flex-col"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            className="fixed inset-0 z-50 flex lg:hidden bg-black/50"
+            onClick={() => setMobileOpen(false)}
           >
-            <div className="flex justify-end p-2 border-b border-border">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setMobileOpen(false)}
-                aria-label="Close navigation"
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-            {sidebarContent}
-          </aside>
-        </div>
-      )}
+            <motion.aside
+              initial={{ transform: reduceMotion ? "translateX(0)" : "translateX(-100%)", opacity: 0 }}
+              animate={{ transform: "translateX(0)", opacity: 1 }}
+              exit={{ transform: reduceMotion ? "translateX(0)" : "translateX(-100%)", opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
+              className="w-64 bg-surface border-r border-border h-full flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-end p-2 border-b border-border">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+              {sidebarContent}
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0">
@@ -322,34 +334,42 @@ export function AppShell({
         <div className="flex flex-1 min-w-0">
           <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">{children}</main>
 
-          {aiOpen && (
-            <aside className="hidden md:flex w-80 flex-col border-l border-border bg-surface p-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
-                <div className="flex items-center gap-2 font-semibold text-sm">
-                  <Sparkles className="h-4 w-4 text-primary" />
-                  <span>Contextual AI</span>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setAiOpen(false)}
-                  aria-label="Close AI panel"
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-              <div className="flex-1 py-4 text-sm text-muted-foreground space-y-3">
-                <p>
-                  Ask VSP AI to summarize your active workspace notes, generate flashcards, or plan your week.
-                </p>
-                <Link href="/ai" className="block">
-                  <Button className="w-full" size="sm">
-                    Open Full AI Workspace
+          <AnimatePresence>
+            {aiOpen && (
+              <motion.aside
+                initial={{ transform: reduceMotion ? "translateX(0)" : "translateX(24px)", opacity: 0 }}
+                animate={{ transform: "translateX(0)", opacity: 1 }}
+                exit={{ transform: reduceMotion ? "translateX(0)" : "translateX(24px)", opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
+                className="hidden md:flex w-80 flex-col border-l border-border bg-surface p-4"
+              >
+                <div className="flex items-center justify-between pb-3 border-b border-border">
+                  <div className="flex items-center gap-2 font-semibold text-sm">
+                    <Sparkles className="h-4 w-4 text-primary" />
+                    <span>Contextual AI</span>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setAiOpen(false)}
+                    aria-label="Close AI panel"
+                  >
+                    <X className="h-4 w-4" />
                   </Button>
-                </Link>
-              </div>
-            </aside>
-          )}
+                </div>
+                <div className="flex-1 py-4 text-sm text-muted-foreground space-y-3">
+                  <p>
+                    Ask VSP AI to summarize your active workspace notes, generate flashcards, or plan your week.
+                  </p>
+                  <Link href="/ai" className="block">
+                    <Button className="w-full" size="sm">
+                      Open Full AI Workspace
+                    </Button>
+                  </Link>
+                </div>
+              </motion.aside>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
