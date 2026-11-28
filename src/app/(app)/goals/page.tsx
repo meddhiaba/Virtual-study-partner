@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { calculateGoalProgress } from "@/lib/productivity/calculations";
 import { usePersistentState } from "@/hooks/use-local-crud";
+import { AnimatedProgressBar, ActiveTabPill } from "@/components/ui/motion";
 import { cn } from "@/lib/utils";
 
 interface GoalItem {
@@ -94,12 +95,13 @@ export default function GoalsPage() {
               type="button"
               onClick={() => setFilterCat(cat)}
               className={cn(
-                "rounded-lg px-3 py-1 text-xs font-medium capitalize transition-colors cursor-pointer",
+                "relative z-0 rounded-lg px-3 py-1 text-xs font-medium capitalize transition-colors cursor-pointer",
                 filterCat === cat
-                  ? "bg-primary text-primary-foreground"
+                  ? "text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
+              {filterCat === cat && <ActiveTabPill layoutId="goals-filter-pill" />}
               {cat}
             </button>
           ))}
@@ -166,12 +168,7 @@ export default function GoalsPage() {
                   </div>
                 </div>
 
-                <div className="h-2 w-full rounded-full bg-surface-muted overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-primary transition-[width] duration-200"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
+                <AnimatedProgressBar percent={progress} />
 
                 <ul className="space-y-2">
                   {goal.milestones.map((m) => (

@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { usePersistentState } from "@/hooks/use-local-crud";
+import { ActiveTabPill } from "@/components/ui/motion";
 import { cn } from "@/lib/utils";
 
 type TabId = "general" | "appearance" | "data";
@@ -60,12 +61,13 @@ export default function SettingsPage() {
               type="button"
               onClick={() => setTab(item.id)}
               className={cn(
-                "flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer",
+                "relative z-0 flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer",
                 tab === item.id
-                  ? "bg-primary text-primary-foreground shadow-xs"
+                  ? "text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
+              {tab === item.id && <ActiveTabPill layoutId="settings-tab-pill" />}
               <Icon className="h-3.5 w-3.5" />
               {item.label}
             </button>

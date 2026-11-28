@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { SilkPageEnter } from "@/components/ui/motion";
 import {
   LayoutDashboard,
   CheckSquare,
@@ -363,7 +364,9 @@ export function AppShell({
 
         {/* Content + Optional Contextual AI Panel */}
         <div className="flex flex-1 min-w-0">
-          <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">{children}</main>
+          <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <SilkPageEnter routeKey={pathname}>{children}</SilkPageEnter>
+          </main>
 
           <AnimatePresence>
             {aiOpen && (
