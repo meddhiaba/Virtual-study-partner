@@ -8,15 +8,11 @@ export default async function AuthenticatedAppLayout({
 }: {
   children: ReactNode;
 }) {
-  if (!isSupabaseConfigured()) {
+  const configured = isSupabaseConfigured();
+
+  if (!configured) {
     return (
-      <AppShell profile={null} workspaces={[]}>
-        <div className="mb-4 rounded-lg border border-warning/40 bg-warning/10 px-4 py-2.5 text-xs text-foreground">
-          Supabase environment variables are not configured. Copy{" "}
-          <code className="font-mono">.env.example</code> to{" "}
-          <code className="font-mono">.env.local</code> to enable live authentication and
-          database persistence.
-        </div>
+      <AppShell profile={null} workspaces={[]} localMode>
         {children}
       </AppShell>
     );
@@ -28,7 +24,7 @@ export default async function AuthenticatedAppLayout({
   ]);
 
   return (
-    <AppShell profile={profile} workspaces={workspaces}>
+    <AppShell profile={profile} workspaces={workspaces} localMode={false}>
       {children}
     </AppShell>
   );

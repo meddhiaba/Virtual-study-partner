@@ -75,10 +75,12 @@ export function AppShell({
   children,
   profile,
   workspaces,
+  localMode = false,
 }: {
   children: ReactNode;
   profile: Profile | null;
   workspaces: Array<Workspace & { role: WorkspaceRole }>;
+  localMode?: boolean;
 }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
@@ -180,6 +182,16 @@ export function AppShell({
 
       {/* Footer user + settings */}
       <div className="border-t border-border p-2 space-y-1">
+        {!collapsed && localMode && (
+          <Link
+            href="/settings"
+            className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground hover:bg-surface-muted hover:text-foreground"
+            title="Running with local browser persistence. Configure .env.local for cloud sync."
+          >
+            <span className="h-2 w-2 rounded-full bg-warning shrink-0" />
+            <span className="truncate">Local Mode (Browser Sync)</span>
+          </Link>
+        )}
         <Link
           href="/settings"
           className={cn(
@@ -208,10 +220,10 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen w-full bg-background text-foreground">
-      {/* Desktop Sidebar */}
+      {/* Desktop & Tablet Sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col border-r border-border bg-surface transition-[width] duration-150 shrink-0",
+          "hidden md:flex flex-col border-r border-border bg-surface transition-[width] duration-150 shrink-0",
           collapsed ? "w-16" : "w-60"
         )}
       >
@@ -261,7 +273,7 @@ export function AppShell({
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden"
+              className="md:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
             >
