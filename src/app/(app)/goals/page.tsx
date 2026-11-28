@@ -5,10 +5,10 @@ import { Target, Plus, CheckSquare, Square, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { calculateGoalProgress } from "@/lib/productivity/calculations";
 import { usePersistentState } from "@/hooks/use-local-crud";
+import { cn } from "@/lib/utils";
 
 interface GoalItem {
   id: string;
@@ -21,6 +21,7 @@ export default function GoalsPage() {
   const [goals, setGoals] = usePersistentState<GoalItem[]>("vsp2:goals", []);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<GoalItem["category"]>("academic");
+  const [filterCat, setFilterCat] = useState<string>("all");
   const [milestoneInputs, setMilestoneInputs] = useState<Record<string, string>>({});
 
   const addGoal = (e: React.FormEvent) => {
@@ -73,20 +74,46 @@ export default function GoalsPage() {
     );
   };
 
+  const visibleGoals =
+    filterCat === "all" ? goals : goals.filter((g) => g.category === filterCat);
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Goals &amp; Milestones</h1>
-        <p className="text-sm text-muted-foreground">
-          Track academic, professional, and personal goals with measurable milestones.
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Goals &amp; Milestones</h1>
+          <p className="text-sm text-muted-foreground">
+            Track academic, professional, and personal goals with measurable milestones.
+          </p>
+        </div>
+
+        <div className="inline-flex rounded-xl border border-border bg-surface p-1">
+          {["all", "academic", "professional", "personal"].map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilterCat(cat)}
+              className={cn(
+                "rounded-lg px-3 py-1 text-xs font-medium capitalize transition-colors cursor-pointer",
+                filterCat === cat
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <form onSubmit={addGoal} className="flex flex-col sm:flex-row gap-2 max-w-xl">
+      <form
+        onSubmit={addGoal}
+        className="elevated-card flex flex-col sm:flex-row gap-2 rounded-xl border border-border bg-surface p-3"
+      >
         <Input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Goal title (e.g. Master Distributed Systems)"
+          placeholder="New goal (e.g. Master Distributed Systems)"
           aria-label="Goal title"
         />
         <select
@@ -106,90 +133,93 @@ export default function GoalsPage() {
       </form>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {goals.length === 0 ? (
-          <Card className="md:col-span-2">
-            <CardContent className="flex flex-col items-center py-10 text-center text-sm text-muted-foreground">
-              <Target className="h-8 w-8 mb-2 opacity-50" />
-              No active goals yet. Create one above to start tracking milestones.
-            </CardContent>
-          </Card>
+        {visibleGoals.length === 0 ? (
+          <div className="md:col-span-2 rounded-xl border border-dashed border-border bg-surface/50 flex flex-col items-center py-14 text-center text-sm text-muted-foreground">
+            <Target className="h-8 w-8 mb-2 opacity-40" />
+            No goals in this view yet. Add one above to start tracking milestones.
+          </div>
         ) : (
-          goals.map((goal) => {
+          visibleGoals.map((goal) => {
             const progress = calculateGoalProgress(goal.milestones);
             return (
-              <Card key={goal.id}>
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <CardTitle>{goal.title}</CardTitle>
-                    <div className="flex items-center gap-1.5">
-                      <Badge>{goal.category}</Badge>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        onClick={() => deleteGoal(goal.id)}
-                        aria-label="Delete goal"
-                      >
-                        <Trash2 className="h-4 w-4 text-error" />
-                      </Button>
-                    </div>
+              <div
+                key={goal.id}
+                className="elevated-card card-interactive rounded-xl border border-border bg-surface p-5 space-y-4"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="space-y-1">
+                    <h3 className="font-semibold text-base">{goal.title}</h3>
+                    <Badge>{goal.category}</Badge>
                   </div>
-                  <div className="mt-2 space-y-1">
-                    <div className="flex justify-between text-xs text-muted-foreground">
-                      <span>Progress</span>
-                      <span className="font-mono">{progress}%</span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-surface-muted overflow-hidden">
-                      <div
-                        className="h-full bg-primary transition-[width] duration-200"
-                        style={{ width: `${progress}%` }}
-                      />
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <ul className="space-y-1.5">
-                    {goal.milestones.map((m) => (
-                      <li key={m.id}>
-                        <button
-                          type="button"
-                          onClick={() => toggleMilestone(goal.id, m.id)}
-                          className="flex items-center gap-2 text-sm cursor-pointer"
-                        >
-                          {m.completed ? (
-                            <CheckSquare className="h-4 w-4 text-success" />
-                          ) : (
-                            <Square className="h-4 w-4 text-muted-foreground" />
-                          )}
-                          <span className={m.completed ? "line-through text-muted-foreground" : ""}>
-                            {m.title}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex gap-2">
-                    <Input
-                      value={milestoneInputs[goal.id] ?? ""}
-                      onChange={(e) =>
-                        setMilestoneInputs((prev) => ({
-                          ...prev,
-                          [goal.id]: e.target.value,
-                        }))
-                      }
-                      placeholder="Add milestone..."
-                      className="h-8 text-xs"
-                    />
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-sm font-semibold tabular-nums">
+                      {progress}%
+                    </span>
                     <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => addMilestone(goal.id)}
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteGoal(goal.id)}
+                      aria-label="Delete goal"
                     >
-                      Add
+                      <Trash2 className="h-4 w-4 text-error" />
                     </Button>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+
+                <div className="h-2 w-full rounded-full bg-surface-muted overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-primary transition-[width] duration-200"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+
+                <ul className="space-y-2">
+                  {goal.milestones.map((m) => (
+                    <li key={m.id}>
+                      <button
+                        type="button"
+                        onClick={() => toggleMilestone(goal.id, m.id)}
+                        className="flex items-center gap-2 text-sm cursor-pointer"
+                      >
+                        {m.completed ? (
+                          <CheckSquare className="h-4 w-4 text-success shrink-0" />
+                        ) : (
+                          <Square className="h-4 w-4 text-muted-foreground shrink-0" />
+                        )}
+                        <span
+                          className={
+                            m.completed ? "line-through text-muted-foreground" : ""
+                          }
+                        >
+                          {m.title}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex gap-2 pt-1">
+                  <Input
+                    value={milestoneInputs[goal.id] ?? ""}
+                    onChange={(e) =>
+                      setMilestoneInputs((prev) => ({
+                        ...prev,
+                        [goal.id]: e.target.value,
+                      }))
+                    }
+                    placeholder="Add milestone..."
+                    className="h-8 text-xs"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => addMilestone(goal.id)}
+                  >
+                    Add
+                  </Button>
+                </div>
+              </div>
             );
           })
         )}

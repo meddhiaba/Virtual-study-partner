@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Play, Pause, RotateCcw, Maximize2, Minimize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDurationSeconds } from "@/lib/productivity/calculations";
 
 const MODES = {
@@ -20,6 +19,12 @@ export default function FocusPage() {
   const [running, setRunning] = useState(false);
   const [distractionFree, setDistractionFree] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
+
+  const totalSeconds = MODES[mode].minutes * 60;
+  const progress = (totalSeconds - secondsLeft) / totalSeconds;
+  const radius = 104;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference * (1 - progress);
 
   useEffect(() => {
     if (!running) return;
@@ -70,53 +75,80 @@ export default function FocusPage() {
         </Button>
       </div>
 
-      <Card className="text-center">
-        <CardHeader>
-          <div className="flex justify-center gap-2">
-            {(Object.keys(MODES) as FocusModeKey[]).map((key) => (
-              <Button
-                key={key}
-                size="sm"
-                variant={mode === key ? "default" : "outline"}
-                onClick={() => selectMode(key)}
-              >
-                {MODES[key].label}
-              </Button>
-            ))}
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-6 py-6">
-          <div className="font-mono text-6xl font-bold tracking-tight">
-            {formatDurationSeconds(secondsLeft)}
-          </div>
-
-          <div className="flex justify-center gap-3">
-            <Button size="lg" onClick={() => setRunning(!running)} className="gap-2">
-              {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              {running ? "Pause" : "Start"}
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => selectMode(mode)}
-              aria-label="Reset timer"
+      <div className="elevated-card rounded-2xl border border-border bg-surface p-8 text-center space-y-8">
+        <div className="inline-flex rounded-xl border border-border bg-surface-muted/60 p-1">
+          {(Object.keys(MODES) as FocusModeKey[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => selectMode(key)}
+              className={`rounded-lg px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                mode === key
+                  ? "bg-primary text-primary-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
-              <RotateCcw className="h-4 w-4" />
-              Reset
-            </Button>
+              {MODES[key].label}
+            </button>
+          ))}
+        </div>
+
+        {/* SVG Progress Ring */}
+        <div className="relative mx-auto flex h-60 w-60 items-center justify-center">
+          <svg className="h-60 w-60 -rotate-90" viewBox="0 0 240 240">
+            <circle
+              cx="120"
+              cy="120"
+              r={radius}
+              fill="none"
+              stroke="var(--surface-muted)"
+              strokeWidth="10"
+            />
+            <circle
+              cx="120"
+              cy="120"
+              r={radius}
+              fill="none"
+              stroke="var(--primary)"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={dashOffset}
+              className="transition-[stroke-dashoffset] duration-500 ease-linear"
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="font-mono text-5xl font-bold tracking-tight tabular-nums">
+              {formatDurationSeconds(secondsLeft)}
+            </span>
+            <span className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
+              {MODES[mode].label}
+            </span>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+
+        <div className="flex justify-center gap-3">
+          <Button size="lg" onClick={() => setRunning(!running)} className="gap-2 px-8">
+            {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            {running ? "Pause" : "Start Focus"}
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            onClick={() => selectMode(mode)}
+            aria-label="Reset timer"
+          >
+            <RotateCcw className="h-4 w-4" />
+            Reset
+          </Button>
+        </div>
+      </div>
 
       {!distractionFree && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Today&apos;s Focus Summary</CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm text-muted-foreground">
-            Completed sessions today: <strong className="text-foreground">{completedCount}</strong>
-          </CardContent>
-        </Card>
+        <div className="elevated-card flex items-center justify-between rounded-xl border border-border bg-surface px-5 py-4 text-sm">
+          <span className="text-muted-foreground">Completed sessions today</span>
+          <span className="font-mono font-semibold tabular-nums">{completedCount}</span>
+        </div>
       )}
     </div>
   );

@@ -30,6 +30,13 @@ import {
   X,
   LogOut,
   ChevronRight,
+  Network,
+  PenTool,
+  FileStack,
+  GitBranch,
+  Mic,
+  Globe,
+  Film,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -66,7 +73,19 @@ const NAV_SECTIONS = [
       { label: "Study Groups", href: "/groups", icon: Users },
       { label: "Messages", href: "/messages", icon: MessageSquare },
       { label: "Meetings", href: "/meetings", icon: Video },
+      { label: "Whiteboard", href: "/whiteboard", icon: PenTool },
       { label: "Analytics", href: "/analytics", icon: BarChart3 },
+    ],
+  },
+  {
+    title: "Visuals & Labs",
+    items: [
+      { label: "Mind Maps", href: "/visuals", icon: Network },
+      { label: "PDF Tools", href: "/tools/pdf", icon: FileStack },
+      { label: "GitHub Repo", href: "/github", icon: GitBranch },
+      { label: "Web Research", href: "/research", icon: Globe },
+      { label: "Voice AI", href: "/voice", icon: Mic },
+      { label: "Edu Video", href: "/video", icon: Film },
     ],
   },
 ];
