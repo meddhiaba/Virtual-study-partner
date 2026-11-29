@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner (VSP 2.0 & VSP 3.0) are documented 
 
 ## [Unreleased - develop/v3]
 
+### VSP 3.0 Phase 11 — Personal Intelligence & Adaptive Learning (2026-11-29)
+- Added `supabase/migrations/0008_personal_intelligence_rls.sql` (8 RLS-protected tables).
+- Implemented Personal AI Knowledge Base (`/knowledge`), Long-Term AI Memory (`/memory`), AI Second Brain (`/brain`), and Adaptive Learning (`/adaptive`).
+- Verified `typecheck`, `lint`, `22/22` Vitest unit tests, and `44/44` Next.js production routes.
+
 ### VSP 3.0 Phases 1–10 Reconciliation (2026-11-29)
 - Verified all 36 carried-forward V2 features across 40 Next.js routes, 7 SQL RLS migrations (42 tables), `typecheck`, `lint`, `vitest run` (18/18), and `next build`.
 - Recorded reconciliation evidence in `docs/phases/v3-phases-01-10.md`.

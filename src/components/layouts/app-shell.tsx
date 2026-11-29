@@ -39,6 +39,10 @@ import {
   Mic,
   Globe,
   Film,
+  BookMarked,
+  BrainCircuit,
+  Lightbulb,
+  Compass,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -90,6 +94,15 @@ const NAV_SECTIONS = [
       { label: "Web Research", href: "/research", icon: Globe },
       { label: "Voice AI", href: "/voice", icon: Mic },
       { label: "Edu Video", href: "/video", icon: Film },
+    ],
+  },
+  {
+    title: "Personal Intelligence",
+    items: [
+      { label: "Knowledge Base", href: "/knowledge", icon: BookMarked },
+      { label: "AI Memory", href: "/memory", icon: BrainCircuit },
+      { label: "Second Brain", href: "/brain", icon: Lightbulb },
+      { label: "Adaptive Study", href: "/adaptive", icon: Compass },
     ],
   },
 ];

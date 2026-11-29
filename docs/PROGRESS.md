@@ -11,8 +11,8 @@
 |---|---|---|---|---|
 | Phase 0 | Repository audit & environment preparation | `Verified` | `vsp-v3-phase-00` | V2 reconciled, `develop/v3` created, 15 V3 docs authored, MCPs & V3 packages verified |
 | Phases 1–10 | Carried-forward V2 foundation, productivity, learning, AI, collab, visuals, analytics, integrations | `Verified` | `vsp-v3-phases-01-10` | 40/40 Next.js routes built, 18/18 Vitest passed, typecheck & lint passed |
-| Phase 11 | Personal intelligence & adaptive learning | `In progress` | — | Features 39, 40, 41, 45 |
-| Phase 12 | Agents & workflow automation | `Not started` | — | Features 37, 38, 43 |
+| Phase 11 | Personal intelligence & adaptive learning | `Verified` | `vsp-v3-phase-11` | Features 39, 40, 41, 45; `0008` RLS migration; 22/22 tests; 44/44 routes |
+| Phase 12 | Agents & workflow automation | `In progress` | — | Features 37, 38, 43 |
 | Phase 13 | Integration marketplace & meeting intelligence | `Not started` | — | Features 42, 44 |
 | Phase 14 | Advanced offline PWA & workspace builder | `Not started` | — | Features 46, 47 |
 | Phase 15 | Production readiness | `Not started` | — | Full QA, security, Strix/Promptfoo, staging & PR to `main` |
