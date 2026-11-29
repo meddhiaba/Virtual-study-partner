@@ -4,6 +4,12 @@ All notable changes to Virtual Study Partner (VSP 2.0, VSP 3.0 & VSP 4.0) are do
 
 ## [Unreleased - develop/v4]
 
+### VSP 4.0 Phase 15 — Learning Studio & AI Tutoring (`E01`–`E08`) (2026-11-29)
+- Installed `pptxgenjs@4.0.1` and `pdfjs-dist@6.5.438`.
+- Added `supabase/migrations/0012_learning_studio_rls.sql` (4 RLS-protected tables).
+- Implemented `/studio` (`LearningStudioHub`) and `/api/studio/pptx` for cited podcasts, consent-gated lecture transcripts, PPTX slide exports, cheat sheets, PDF annotations, Socratic tutoring, homework scans, and formative essay evaluation.
+- Added `tests/unit/learning-studio.test.ts` (5 tests; `37/37` total passing).
+
 ### VSP 4.0 Phase 0 — Repository Audit & Environment Preparation (2026-11-29)
 - Branched `develop/v4` from verified `vsp-v3-phase-15` (`164f0cb`) and tagged `vsp-v4-baseline`, keeping `vsp-v1-baseline`, `develop/v2`, `develop/v3`, and `main` untouched.
 - Verified baseline `typecheck`, `lint`, and `32/32` Vitest unit tests on `develop/v4`.

@@ -59,14 +59,14 @@
 
 | ID | Enhancement | Phase | Extends | Primary Route(s) | Core Data Entities | Status | Acceptance Criteria |
 |---|---|---|---|---|---|---|---|
-| E01 | AI podcast generator | 15 | 8, 33, 35 | `/studio` | `learning_artifacts`, `artifact_sources`, `background_jobs` | `Not started` | Uploaded doc produces playable audio + source-linked transcript; unavailable TTS marked blocked |
-| E02 | Live lecture transcription | 15 | 35, 42 | `/studio` | `lecture_sessions`, `transcripts`, `transcript_segments` | `Not started` | Explicit consent gate; ordered timestamped segments + summary; imported audio fallback |
-| E03 | AI presentation generator | 15 | 33, 34 | `/studio` | `learning_artifacts`, `artifact_sources` | `Not started` | Source-grounded slides, speaker notes, citations, valid PPTX & PDF export |
-| E04 | AI cheat sheet generator | 15 | 8, 12 | `/studio` | `learning_artifacts`, `notes` | `Not started` | Editable, source-linked, safe math rendering, printable/PDF |
-| E05 | PDF highlighting & annotation | 15 | 16, 30 | `/studio`, `/documents` | `pdf_annotations`, `documents` | `Not started` | Page-level highlights/comments/bookmarks persist across reload & respect permissions |
-| E06 | Socratic tutoring mode | 15 | 7, 40 | `/studio`, `/ai` | `ai_conversations`, `learning_artifacts` | `Not started` | Hint-first behavior, guiding questions, difficulty toggle, working reveal control |
-| E07 | Homework scanning | 15 | 8, 35 | `/studio` | `learning_artifacts`, `documents` | `Not started` | Browser upload/crop/rotate, OCR/vision extraction, editable text, guided help |
-| E08 | AI essay evaluation | 15 | 7, 15, 40 | `/studio` | `learning_artifacts`, `assessment_sessions` | `Not started` | Configurable rubric, cited excerpts, formative label, challenge/edit rubric |
+| E01 | AI podcast generator | 15 | 8, 33, 35 | `/studio` | `learning_artifacts`, `artifact_sources`, `background_jobs` | `Implemented` | Cited 1/2-speaker script & chapters; TTS synthesis explicitly marked `blocked` without provider key |
+| E02 | Live lecture transcription | 15 | 35, 42 | `/studio` | `lecture_sessions`, `transcripts`, `transcript_segments` | `Verified` | Consent gate, ordered timestamped segments, uncertainty flag (`learning-studio.test.ts`) |
+| E03 | AI presentation generator | 15 | 33, 34 | `/studio` | `learning_artifacts`, `artifact_sources` | `Verified` | Source-grounded slides, speaker notes, real `.pptx` export (`pptxgenjs`, `learning-studio.test.ts`) |
+| E04 | AI cheat sheet generator | 15 | 8, 12 | `/studio` | `learning_artifacts`, `notes` | `Verified` | Definitions, formulas, key distinctions, print/PDF (`learning-studio.test.ts`) |
+| E05 | PDF highlighting & annotation | 15 | 16, 30 | `/studio`, `/documents` | `pdf_annotations`, `documents` | `Implemented` | Page-level highlights/comments/bookmarks + `0012` RLS schema + persistent local fallback |
+| E06 | Socratic tutoring mode | 15 | 7, 40 | `/studio`, `/ai` | `ai_conversations`, `learning_artifacts` | `Verified` | Hint-first guiding questions, difficulty toggle, explicit reveal (`learning-studio.test.ts`) |
+| E07 | Homework scanning | 15 | 8, 35 | `/studio` | `learning_artifacts`, `documents` | `Implemented` | Crop/rotate, illegible warnings, Socratic handoff; remote OCR marked `blocked` without vision key |
+| E08 | AI essay evaluation | 15 | 7, 15, 40 | `/studio` | `learning_artifacts`, `assessment_sessions` | `Verified` | Configurable rubric, cited excerpts, formative non-official label (`learning-studio.test.ts`) |
 | E09 | Semester & academic management | 16 | 3, 6, 14 | `/academics` | `academic_terms`, `courses`, `calendar_events` | `Not started` | Aggregates terms, modules, exams, credits; hideable in professional workspaces |
 | E10 | Grade, coefficient & GPA calculator | 16 | 14, 24 | `/academics` | `grade_items`, `grading_schemes` | `Not started` | Deterministic `/20` & `/4` weighted averages, what-if, retakes, explicit formulas |
 | E11 | Automatic timetable scanning | 16 | 3, 8, 31 | `/academics` | `timetable_imports`, `calendar_events` | `Not started` | Conflict-aware editable preview, timezone/term bounds, undoable import |

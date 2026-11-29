@@ -51,7 +51,7 @@
 | `inngest` | `4.27.0` (`Installed` & `Used`) | Apache-2.0 | Durable execution for agents, workflows, and background jobs |
 | `yjs` + `y-indexeddb` + `idb` | `13.6.33` / `9.0.12` / `8.0.4` (`Installed` & `Used`) | MIT / ISC | CRDT collaborative sync & partitioned IndexedDB offline outbox |
 | `promptfoo` | `0.126.0` (`Candidate`) | MIT | Bounded synthetic AI quality & prompt-injection regression suites |
-| `pptxgenjs` | `4.0.1` (`Candidate` → Phase 15) | MIT | Editable PPTX presentation export for `E03` |
-| `pdfjs-dist` | `6.5.438` (`Candidate` → Phase 15) | Apache-2.0 | Client/server PDF page rendering & coordinate text anchoring for `E05` |
+| `pptxgenjs` | `4.0.1` (`Installed` & `Used` → Phase 15) | MIT | Editable PPTX presentation export for `E03` |
+| `pdfjs-dist` | `6.5.438` (`Installed` → Phase 15) | Apache-2.0 | Client/server PDF page rendering & coordinate text anchoring for `E05` |
 | `next-intl` | `4.16.2` (`Candidate` → Phase 19) | MIT | EN/FR/AR RTL localization & locale-aware formatting for `E26` |
 | `@axe-core/playwright` | `4.14.1` (`Candidate` → Phase 19/20) | MPL-2.0 | Automated WCAG 2.2 AA accessibility audits in Playwright |

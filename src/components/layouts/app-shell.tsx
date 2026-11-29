@@ -120,6 +120,12 @@ const NAV_SECTIONS = [
       { label: "Workspace Builder", href: "/builder", icon: Wand2 },
     ],
   },
+  {
+    title: "V4 Studio & Campus",
+    items: [
+      { label: "Learning Studio", href: "/studio", icon: Sparkles },
+    ],
+  },
 ];
 
 export function AppShell({
