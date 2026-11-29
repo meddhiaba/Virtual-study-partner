@@ -67,12 +67,12 @@
 | E06 | Socratic tutoring mode | 15 | 7, 40 | `/studio`, `/ai` | `ai_conversations`, `learning_artifacts` | `Verified` | Hint-first guiding questions, difficulty toggle, explicit reveal (`learning-studio.test.ts`) |
 | E07 | Homework scanning | 15 | 8, 35 | `/studio` | `learning_artifacts`, `documents` | `Implemented` | Crop/rotate, illegible warnings, Socratic handoff; remote OCR marked `blocked` without vision key |
 | E08 | AI essay evaluation | 15 | 7, 15, 40 | `/studio` | `learning_artifacts`, `assessment_sessions` | `Verified` | Configurable rubric, cited excerpts, formative non-official label (`learning-studio.test.ts`) |
-| E09 | Semester & academic management | 16 | 3, 6, 14 | `/academics` | `academic_terms`, `courses`, `calendar_events` | `Not started` | Aggregates terms, modules, exams, credits; hideable in professional workspaces |
-| E10 | Grade, coefficient & GPA calculator | 16 | 14, 24 | `/academics` | `grade_items`, `grading_schemes` | `Not started` | Deterministic `/20` & `/4` weighted averages, what-if, retakes, explicit formulas |
-| E11 | Automatic timetable scanning | 16 | 3, 8, 31 | `/academics` | `timetable_imports`, `calendar_events` | `Not started` | Conflict-aware editable preview, timezone/term bounds, undoable import |
-| E12 | Timed examination simulator | 16 | 15, 40 | `/exams` | `assessment_sessions`, `quiz_attempts` | `Not started` | Server-authoritative timer, reload resume, auto-save, idempotent scoring |
-| E13 | AI oral examinations | 16 | 35, 40 | `/exams` | `assessment_sessions`, `transcripts` | `Not started` | Spoken/typed mode, follow-ups, saved transcript, rubric feedback |
-| E14 | Topic mastery tracking | 16 | 13, 24, 40 | `/exams`, `/adaptive` | `question_topic_links`, `mastery_evidence`, `mastery_estimates` | `Not started` | Controlled assessment fixtures update mastery & planner; manual override persists |
+| E09 | Semester & academic management | 16 | 3, 6, 14 | `/academics` | `academic_terms`, `courses`, `calendar_events` | `Verified` | Term/module aggregation + hideable professional mode |
+| E10 | Grade, coefficient & GPA calculator | 16 | 14, 24 | `/academics` | `grade_items`, `grading_schemes` | `Verified` | Deterministic `/20` & `/4`, retakes, missing grades (`academics-and-exams.test.ts`) |
+| E11 | Automatic timetable scanning | 16 | 3, 8, 31 | `/academics` | `timetable_imports`, `calendar_events` | `Verified` | Conflict-aware preview, dedup, undo (`academics-and-exams.test.ts`) |
+| E12 | Timed examination simulator | 16 | 15, 40 | `/exams` | `assessment_sessions`, `quiz_attempts` | `Verified` | Reload-persistent state, idempotent scoring (`academics-and-exams.test.ts`) |
+| E13 | AI oral examinations | 16 | 35, 40 | `/exams` | `assessment_sessions`, `transcripts` | `Implemented` | Spoken/typed mode, follow-up prompt, transcript log |
+| E14 | Topic mastery tracking | 16 | 13, 24, 40 | `/exams`, `/adaptive` | `question_topic_links`, `mastery_evidence`, `mastery_estimates` | `Verified` | Insufficient-evidence threshold + manual override (`academics-and-exams.test.ts`) |
 | E15 | Automatic calendar rescheduling | 17 | 3, 9, 31, 38, 40 | `/schedule-inbox`, `/calendar` | `schedule_proposals`, `schedule_constraints`, `calendar_events` | `Not started` | Deterministic solver, pinned events preserved, diff preview, undo, unschedulable report |
 | E16 | Virtual focus rooms | 18 | 4, 17, 19 | `/campus` | `focus_rooms`, `focus_sessions` | `Not started` | Two browser sessions share synced timer; quiet mode; no forced cameras |
 | E17 | Accountability partners | 18 | 5, 6, 17 | `/campus` | `accountability_links` | `Not started` | Mutual consent, check-ins, instant revoke/block/report |

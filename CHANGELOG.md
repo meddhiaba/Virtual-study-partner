@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner (VSP 2.0, VSP 3.0 & VSP 4.0) are do
 
 ## [Unreleased - develop/v4]
 
+### VSP 4.0 Phase 16 — Academic Center & Examination Intelligence (`E09`–`E14`) (2026-11-29)
+- Added `supabase/migrations/0013_academics_and_exams_rls.sql` (7 RLS-protected tables).
+- Implemented `/academics` (semester view, deterministic `/20` & `/4` weighted grade/GPA calculator, conflict-aware timetable preview/undo) and `/exams` (reload-persistent timed exam simulator, oral exam, evidence-driven topic mastery with manual override).
+- Added `tests/unit/academics-and-exams.test.ts` (3 tests; `40/40` total passing).
+
 ### VSP 4.0 Phase 15 — Learning Studio & AI Tutoring (`E01`–`E08`) (2026-11-29)
 - Installed `pptxgenjs@4.0.1` and `pdfjs-dist@6.5.438`.
 - Added `supabase/migrations/0012_learning_studio_rls.sql` (4 RLS-protected tables).

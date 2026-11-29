@@ -124,6 +124,8 @@ const NAV_SECTIONS = [
     title: "V4 Studio & Campus",
     items: [
       { label: "Learning Studio", href: "/studio", icon: Sparkles },
+      { label: "Academic Center", href: "/academics", icon: GraduationCap },
+      { label: "Exam Center", href: "/exams", icon: Target },
     ],
   },
 ];
