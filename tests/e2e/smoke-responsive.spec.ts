@@ -28,6 +28,9 @@ test.describe("VSP 2.0 Phase 2 Responsive & Smoke Checks", () => {
         () => document.documentElement.scrollWidth > window.innerWidth
       );
       expect(landingOverflow).toBe(false);
+      if (vp.width === 375 || vp.width === 1440) {
+        await page.screenshot({ path: `test-results/landing-${vp.width}.png`, fullPage: true });
+      }
 
       await page.goto("/dashboard");
       await expect(page.getByRole("heading", { name: /Welcome back/i })).toBeVisible();
@@ -36,6 +39,9 @@ test.describe("VSP 2.0 Phase 2 Responsive & Smoke Checks", () => {
         () => document.documentElement.scrollWidth > window.innerWidth
       );
       expect(dashOverflow).toBe(false);
+      if (vp.width === 375 || vp.width === 1440) {
+        await page.screenshot({ path: `test-results/dashboard-${vp.width}.png`, fullPage: true });
+      }
       expect(consoleErrors).toEqual([]);
     });
   }

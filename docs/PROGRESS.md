@@ -19,6 +19,18 @@
 | Phase 9 | Engagement and analytics | `Verified` | `vsp-v2-phase-09` | Analytics, server-verified XP/Levels, Notifications, PWA manifest & SW |
 | Phase 10 | Integrations and infrastructure | `Verified` | `vsp-v2-phase-10` | ICS export API, Dockerfile, docker-compose, Deployment/API/DB docs |
 | Phase 11 | Production readiness | `Verified` | `vsp-v2-phase-11` | 18/18 Vitest, 6/6 Playwright E2E, 40/40 Next.js routes built; ready for env credentials & PR to main |
+| Phase 12 | Modern study workspace design | `Verified locally` | — | Landing, dashboard, navigation, auth, accessibility, 18/18 unit tests, 10/10 browser tests, 40 routes built |
+
+## Phase 12 - Design refresh (2026-11-28)
+
+**Status:** Verified locally on `develop/v2`; no deployment or checkpoint tag created.
+
+- Modern landing, dashboard, app navigation, auth layouts, and shared UI primitives implemented.
+- All dashboard counts derive from existing browser-persisted records; illustrative data stays inside the landing preview.
+- Typecheck, lint, 18 unit tests, 40-route production build, and 10 Playwright tests passed.
+- Screenshots inspected for desktop/mobile landing and dashboard, plus mobile dark dashboard and login.
+- Existing cloud authentication, database, and AI service behavior was not exercised; verification covered the local UI and local persistence.
+- See [Phase 12](phases/phase-12.md) for scope and evidence.
 
 ## Phase 0 Summary
 - **Completed:** Cloned repo, tagged `vsp-v1-baseline`, created & pushed `develop/v2`, audited all VSP 1.0 files (`AUD-01` through `AUD-10`), verified MCP servers (`supabase_mcp`, `context7_context7`, `sentry_sentry`, `figma_figma`) and local CLIs (`node v24.13.0`, `npm 11.6.2`, `git 2.53.0`, `playwright 1.65.1`, `vercel 65.15.0`).

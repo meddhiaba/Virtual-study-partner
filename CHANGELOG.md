@@ -4,6 +4,15 @@ All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in thi
 
 ## [Unreleased - develop/v2]
 
+### Phase 12 - Modern study workspace design (2026-11-28)
+- Redesigned the landing page with a split hero, interactive task/flashcard previews, and clearer study workflows.
+- Reworked the dashboard with a focus banner, saved-data metrics, task filters and completion progress, schedule, goals, and helpful empty states.
+- Removed the dashboard sample-data loader and replaced its discarded-prompt AI form with direct navigation to the AI coach.
+- Refined shared light/dark tokens, cards, buttons, inputs, the responsive sidebar and toolbar, and all auth screens.
+- Added keyboard focus containment/restoration for mobile navigation and command search, skip links, accessible task controls, and Quizzes navigation.
+- Verified production build (40 routes), type checking, lint, 18 unit tests, and 10 browser tests. Browser checks cover 375/768/1024/1440/1920px, dark-mode mobile screens, persistence, and navigation.
+- Added VSP_E2E_PORT so browser checks can run without disturbing another local project.
+
 ### Phases 9–11 — Engagement, Integrations, Infrastructure & Production Readiness (2026-11-28)
 - Added `supabase/migrations/0007_engagement_analytics_integrations_rls.sql` for `notifications`, `push_subscriptions`, `user_achievements`, and `external_integrations` with RLS.
 - Implemented server-verified gamification XP/leveling (`src/lib/gamification/xp.ts`), `/analytics`, `/notifications`, PWA `src/app/manifest.ts`, and `public/sw.js`.

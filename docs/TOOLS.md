@@ -47,3 +47,13 @@
 | `motion` + `next-themes` + `sonner` | Latest stable | MIT | Animations, theming, toast notifications |
 | `tiptap`, `@fullcalendar/*`, `recharts`, `@xyflow/react`, `@excalidraw/excalidraw`, `@dnd-kit/*`, `pdfjs-dist`, `ts-fsrs` | To verify in Phases 3–8 | MIT / Apache-2.0 | Domain-specific rich editors & visualizations |
 | `vitest`, `@testing-library/react`, `@playwright/test` | To install in Phase 1–2 | MIT | Unit, integration, and E2E testing |
+
+
+## Phase 12 design validation (2026-11-28)
+
+- Read installed Next.js 16.4.6 CSS, layouts/pages, and server/client-component guides before implementation.
+- Applied the Sites skill's design and local-preview guidance to the existing repository; no Sites registration or publication.
+- Used existing Tailwind, Lucide, Motion, next-themes, and Playwright. No runtime dependencies or image assets added.
+- Used Prettier 3.6.2 via npm exec for formatting only; package manifests and lockfile unchanged.
+- Playwright ran against a production server on port 3107 with `VSP_E2E_PORT=3107`, leaving the unrelated service on port 3000 alone. The test runner stopped its server after completion.
+- Browser evidence: screenshots in ignored `test-results/`; 10/10 browser checks passed. Unit suite: 18/18. Typecheck, lint, and production build passed.

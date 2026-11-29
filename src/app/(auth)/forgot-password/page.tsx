@@ -14,10 +14,10 @@ export default function ForgotPasswordPage() {
   );
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
-      <Card className="w-full max-w-md">
+    <div className="flex min-h-full items-center justify-center px-5 py-10 sm:px-10">
+      <Card className="w-full max-w-md border-0 bg-transparent shadow-none">
         <CardHeader>
-          <CardTitle className="text-xl">Reset your password</CardTitle>
+          <CardTitle className="text-3xl">Reset your password</CardTitle>
           <CardDescription>
             We&apos;ll send a secure recovery link to your email address.
           </CardDescription>
