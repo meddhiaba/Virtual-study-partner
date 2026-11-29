@@ -4,8 +4,9 @@ All notable changes to Virtual Study Partner (VSP 2.0, VSP 3.0 & VSP 4.0) are do
 
 ## [Unreleased - develop/v4]
 
-### VSP 4.0 Phase 20 — Production Readiness & Release Candidate (2026-11-29)
-- Added `tests/e2e/v4-surfaces.spec.ts` covering `/studio`, `/academics`, `/exams`, `/schedule-inbox`, `/library`, `/campus`, and `/settings` at `1440px` and `375px` widths plus Arabic RTL verification.
+### VSP 4.0 Phase 20 — Production Readiness & VSP Alive Visual Overhaul (2026-11-29)
+- Applied **VSP Alive: Gen Z × Gen Y** (Section 8) design tokens (`#7955FF`, `#FF587C`, `#D8FA55`, `#24D8D1`, `#FFC65A`, `#74A9FF`, `#F9F7FF` light / `#17132B` dark), `Space Grotesk` + `Plus Jakarta Sans` + `JetBrains Mono` + `Noto Sans Arabic` typography, custom SVG visual world (`VspCompanionAvatar`, `VspStickerBadge`, `VspCampusHeroArtwork`), Calm/Focus Mode, and `/design-system` component gallery.
+- Added `tests/e2e/v4-surfaces.spec.ts` covering `/studio`, `/academics`, `/exams`, `/schedule-inbox`, `/library`, `/campus`, `/design-system`, and `/settings` at `1440px` and `375px` widths plus Arabic RTL, Calm Mode, and Playwright visual screenshots.
 - Verified `typecheck`, `lint`, `48/48` Vitest unit tests, `14/14` Playwright E2E tests (`VSP_E2E_PORT=3105`), `57/57` Next.js build routes, and `95` SQL RLS tables across `0001`–`0016`.
 - Recorded final release candidate status in `docs/phases/v4-phase-20.md` (`main` untouched pending owner approval).
 

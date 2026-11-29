@@ -8,8 +8,8 @@
 - **Typecheck (`npm run typecheck`):** Passed (0 errors)
 - **Lint (`npm run lint`):** Passed (0 errors)
 - **Unit & Closed-Loop Tests (`npm run test`):** `15/15` files, `48/48` tests passed
-- **Production Build (`npm run build`):** `57/57` Next.js App Router routes built cleanly
-- **Playwright E2E (`VSP_E2E_PORT=3105 npm run test:e2e`):** `14/14` tests passed across `375px`, `768px`, `1024px`, `1440px`, `1920px`, Arabic RTL toggle, and zero console errors
+- **Production Build (`npm run build`):** `58/58` Next.js App Router routes built cleanly (including `/design-system`)
+- **Playwright E2E (`VSP_E2E_PORT=3105 npm run test:e2e`):** `14/14` tests passed across `375px`, `768px`, `1024px`, `1440px`, `1920px`, Arabic RTL toggle, Calm Mode toggle, zero console errors, and captured VSP Alive screenshots (`test-results/vsp-alive-*.png`)
 - **Database RLS Audit (`supabase/migrations/0001`–`0016`):** `95` tables with `ENABLE ROW LEVEL SECURITY`
 
 ## 2. Release Candidate Blockers & Prerequisites (Honest Accounting)

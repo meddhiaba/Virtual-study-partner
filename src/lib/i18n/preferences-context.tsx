@@ -18,12 +18,14 @@ interface InclusivePrefs {
   locale: SupportedLocale;
   tutorStyle: TutorStyle;
   lowBandwidth: boolean;
+  calmMode: boolean;
 }
 
 const DEFAULT_PREFS: InclusivePrefs = {
   locale: "en",
   tutorStyle: "standard",
   lowBandwidth: false,
+  calmMode: false,
 };
 
 export function InclusivePreferencesPanel() {
@@ -42,6 +44,7 @@ export function InclusivePreferencesPanel() {
     root.setAttribute("dir", getLocaleDirection(prefs.locale));
     root.setAttribute("lang", prefs.locale);
     root.setAttribute("data-low-bandwidth", String(prefs.lowBandwidth));
+    root.setAttribute("data-calm-mode", String(Boolean(prefs.calmMode)));
   }, [prefs]);
 
   function updatePrefs(next: InclusivePrefs) {
@@ -118,6 +121,22 @@ export function InclusivePreferencesPanel() {
           onClick={() => updatePrefs({ ...prefs, lowBandwidth: !prefs.lowBandwidth })}
         >
           {prefs.lowBandwidth ? "Enabled" : "Disabled"}
+        </Button>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
+        <div>
+          <div className="text-sm font-medium">Calm / Focus Appearance</div>
+          <div className="text-xs text-muted-foreground">
+            Suppresses decorative illustrations and motion for distraction-free study.
+          </div>
+        </div>
+        <Button
+          size="sm"
+          variant={prefs.calmMode ? "default" : "outline"}
+          onClick={() => updatePrefs({ ...prefs, calmMode: !prefs.calmMode })}
+        >
+          {prefs.calmMode ? "Calm Mode ON" : "Calm Mode OFF"}
         </Button>
       </div>
     </section>

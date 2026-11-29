@@ -12,6 +12,11 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { ProductShowcase } from "@/components/landing/product-showcase";
+import {
+  VspCampusHeroArtwork,
+  VspCompanionAvatar,
+  VspStickerBadge,
+} from "@/components/shared/vsp-visual-world";
 
 const features = [
   {
@@ -59,10 +64,10 @@ export default function LandingPage() {
             <span className="brand-mark">
               <BookOpen className="h-5 w-5" />
             </span>
-            <span className="text-lg font-bold tracking-tight">
+            <span className="text-lg font-bold tracking-tight font-display">
               study<span className="text-primary">partner</span>
-              <span className="ml-2 hidden text-xs font-medium text-muted-foreground sm:inline">
-                V2
+              <span className="vsp-sticker-lime ml-2 hidden rounded-full px-2 py-0.5 text-[11px] font-bold sm:inline">
+                V4
               </span>
             </span>
           </Link>
@@ -95,47 +100,60 @@ export default function LandingPage() {
         <section className="landing-hero relative overflow-hidden">
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:py-28">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface px-3.5 py-2 text-sm font-medium text-primary">
-                <Sparkles className="h-4 w-4" /> A little help. A lot of
-                possibility.
-              </span>
-              <h1 className="mt-7 text-5xl font-semibold leading-[1.09] tracking-[-0.055em] sm:text-6xl xl:text-7xl">
+              <VspStickerBadge tone="aqua">
+                <Sparkles className="h-3.5 w-3.5" /> Digital Learning Playground
+              </VspStickerBadge>
+              <h1 className="mt-6 text-5xl font-bold leading-[1.06] tracking-[-0.045em] sm:text-6xl xl:text-7xl">
                 Plan smarter.
                 <br />
                 Learn faster.
                 <br />
-                <span className="text-primary">Achieve more.</span>
+                <span className="bg-gradient-to-r from-[#7955FF] via-[#FF587C] to-[#24D8D1] bg-clip-text text-transparent">
+                  Achieve more.
+                </span>
               </h1>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-                Big ambitions, busy days. Make room for what matters with a
-                study space that brings your plans, learning, and focus
-                together.
+                Your creative studio, academic planner, and social study campus
+                in one lively workspace — built for real progress without the
+                corporate clutter.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/dashboard"
-                  className={buttonVariants({ size: "lg" })}
+                  className={buttonVariants({
+                    size: "lg",
+                    className: "vsp-gradient-violet-coral border-0 shadow-md",
+                  })}
                 >
                   Open your workspace
                 </Link>
                 <Link
-                  href="/register"
+                  href="/studio"
                   className={buttonVariants({ variant: "outline", size: "lg" })}
+                >
+                  Explore Learning Studio
+                </Link>
+                <Link
+                  href="/register"
+                  className={buttonVariants({ variant: "ghost", size: "lg" })}
                 >
                   Create an account
                 </Link>
               </div>
-              <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
-                <Check className="h-4 w-4 text-success" /> Try the workspace
-                right in your browser.
-              </p>
+              <div className="mt-6 flex items-center gap-3">
+                <VspCompanionAvatar mood="celebrating" size={38} />
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check className="h-4 w-4 text-success" /> Try the workspace
+                  right in your browser — no friction.
+                </p>
+              </div>
             </div>
             <div className="relative min-w-0">
               <div className="mb-4 flex items-center justify-between px-1 text-sm">
-                <span className="font-medium">
-                  Less scattered. More focused.
+                <span className="font-semibold">
+                  What are we learning today?
                 </span>
-                <span className="text-muted-foreground">A peek inside</span>
+                <VspCampusHeroArtwork />
               </div>
               <ProductShowcase />
               <div className="mx-5 mt-5 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm">

@@ -2,45 +2,60 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ========================================================================== */
+/* VSP Alive: Gen Z x Gen Y Design System Tokens (Section 8.2)                */
+/* ========================================================================== */
+
 :root {
-  --background: #f7f8fc;
-  --foreground: #242338;
+  --background: #f9f7ff;
+  --foreground: #201934;
   --surface: #ffffff;
-  --surface-muted: #f0f0f8;
-  --border: #e7e7f0;
-  --muted-foreground: #68677f;
-  --primary: #6952d9;
+  --surface-muted: #f1edff;
+  --border: #e4ddfc;
+  --muted-foreground: #5f577a;
+  --primary: #7955ff;
   --primary-foreground: #ffffff;
-  --primary-hover: #604fd9;
+  --primary-hover: #6540f2;
+  --coral: #ff587c;
+  --lime: #d8fa55;
+  --aqua: #24d8d1;
+  --sun: #ffc65a;
+  --sky: #74a9ff;
   --success: #16a34a;
   --warning: #d97706;
   --error: #dc2626;
-  --ring: #7464e9;
+  --ring: #7955ff;
   --radius: 1rem;
   --shadow-sm:
-    0 1px 2px rgba(11, 15, 25, 0.04), 0 1px 1px rgba(11, 15, 25, 0.02);
+    0 2px 8px rgba(32, 25, 52, 0.05), 0 1px 2px rgba(121, 85, 255, 0.06);
   --shadow-md:
-    0 8px 24px -4px rgba(11, 15, 25, 0.07),
-    0 2px 6px -1px rgba(11, 15, 25, 0.03);
+    0 14px 32px -6px rgba(121, 85, 255, 0.16),
+    0 4px 10px -2px rgba(255, 88, 124, 0.08);
 }
 
 .dark {
-  --background: #0b0d14;
-  --foreground: #f4f6fb;
-  --surface: #121622;
-  --surface-muted: #1a2032;
-  --border: #232a3e;
-  --muted-foreground: #8f99b2;
-  --primary: #a899ff;
-  --primary-foreground: #171226;
-  --primary-hover: #9084f4;
+  --background: #17132b;
+  --foreground: #f8f5ff;
+  --surface: #201a3b;
+  --surface-muted: #29224b;
+  --border: #362e63;
+  --muted-foreground: #b8afe0;
+  --primary: #8f72ff;
+  --primary-foreground: #120d24;
+  --primary-hover: #a58eff;
+  --coral: #ff6b8b;
+  --lime: #d8fa55;
+  --aqua: #24d8d1;
+  --sun: #ffc65a;
+  --sky: #74a9ff;
   --success: #22c55e;
   --warning: #f59e0b;
   --error: #ef4444;
-  --ring: #9084f4;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ring: #24d8d1;
+  --shadow-sm: 0 2px 10px rgba(7, 4, 18, 0.45);
   --shadow-md:
-    0 10px 30px -6px rgba(0, 0, 0, 0.45), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+    0 16px 36px -8px rgba(7, 4, 18, 0.65),
+    0 0 0 1px rgba(143, 114, 255, 0.18);
 }
 
 :root,
@@ -60,12 +75,18 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-coral: var(--coral);
+  --color-lime: var(--lime);
+  --color-aqua: var(--aqua);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
   --color-ring: var(--ring);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-sans), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 * {
@@ -85,18 +106,47 @@ body {
 h1,
 h2,
 h3 {
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+/* VSP Alive signature surfaces & gradients */
+.vsp-gradient-violet-coral {
+  background: linear-gradient(135deg, #7955ff 0%, #ff587c 100%);
+  color: #ffffff;
+}
+
+.vsp-gradient-aqua-blue {
+  background: linear-gradient(135deg, #24d8d1 0%, #74a9ff 100%);
+  color: #201934;
+}
+
+.vsp-sticker-lime {
+  background-color: #d8fa55;
+  color: #201934;
+  box-shadow: 0 4px 14px rgba(216, 250, 85, 0.28);
+}
+
+.vsp-sticker-sun {
+  background-color: #ffc65a;
+  color: #201934;
+}
+
+.vsp-glow-edge {
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
 }
 
 .dark .elevated-card {
   box-shadow:
     var(--shadow-sm),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--primary) 22%, transparent);
+  background-color: color-mix(in srgb, var(--primary) 26%, transparent);
   color: var(--foreground);
 }
 
@@ -116,24 +166,25 @@ h3 {
       border-color 180ms ease;
   }
   .card-interactive:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     box-shadow: var(--shadow-md);
   }
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Calm / Focus Mode & Low-Bandwidth overrides */
+html[data-calm-mode="true"] .vsp-decorative,
+html[data-low-bandwidth="true"] .vsp-decorative {
+  display: none !important;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--muted-foreground) 25%, transparent);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+
+html[data-calm-mode="true"] *,
+html[data-calm-mode="true"] *::before,
+html[data-calm-mode="true"] *::after,
+html[data-low-bandwidth="true"] *,
+html[data-low-bandwidth="true"] *::before,
+html[data-low-bandwidth="true"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,7 +198,6 @@ h3 {
   }
 }
 
-/* Shared visual language: quiet surfaces, clear focus, generous spacing. */
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
@@ -172,33 +222,45 @@ summary {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 0.8rem;
-  background: var(--primary);
-  color: var(--primary-foreground);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 20%, transparent);
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #7955ff 0%, #ff587c 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
 .eyebrow {
   font-size: 0.75rem;
   line-height: 1.5;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--primary);
 }
 
 .landing-hero {
-  background: radial-gradient(
-    ellipse at 85% 40%,
-    color-mix(in srgb, var(--primary) 9%, transparent),
-    transparent 65%
-  );
+  background:
+    radial-gradient(
+      circle at 82% 24%,
+      color-mix(in srgb, var(--coral) 16%, transparent),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 18% 75%,
+      color-mix(in srgb, var(--aqua) 14%, transparent),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 55% 40%,
+      color-mix(in srgb, var(--primary) 12%, transparent),
+      transparent 65%
+    );
 }
 
 .dashboard-welcome {
   background: linear-gradient(
-    110deg,
-    color-mix(in srgb, var(--primary) 9%, var(--surface)),
-    color-mix(in srgb, var(--primary) 3%, var(--surface))
+    120deg,
+    color-mix(in srgb, var(--primary) 16%, var(--surface)) 0%,
+    color-mix(in srgb, var(--coral) 10%, var(--surface)) 55%,
+    color-mix(in srgb, var(--aqua) 10%, var(--surface)) 100%
   );
 }
 
@@ -209,7 +271,7 @@ summary {
   width: 15rem;
   height: 15rem;
   transform: translateY(-50%) rotate(-12deg);
-  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--primary) 26%, transparent);
   border-radius: 50%;
   align-items: center;
   justify-content: center;
@@ -218,7 +280,7 @@ summary {
   content: "";
   position: absolute;
   inset: 1rem;
-  border: 1px dashed color-mix(in srgb, var(--primary) 22%, transparent);
+  border: 1.5px dashed color-mix(in srgb, var(--aqua) 40%, transparent);
   border-radius: 50%;
 }
 .focus-orbit-inner {
@@ -231,7 +293,7 @@ summary {
   border-radius: 2rem;
   background: var(--surface);
   color: var(--primary);
-  box-shadow: 0 12px 35px color-mix(in srgb, var(--primary) 10%, transparent);
+  box-shadow: 0 12px 35px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 .orbit-spark {
   position: absolute;
@@ -242,9 +304,10 @@ summary {
   width: 3.25rem;
   height: 3.25rem;
   border-radius: 1rem;
-  color: #344626;
-  background: #d8f3b0;
+  color: #201934;
+  background: #d8fa55;
   transform: rotate(24deg);
+  box-shadow: 0 6px 16px rgba(216, 250, 85, 0.35);
 }
 .skip-link {
   position: fixed;

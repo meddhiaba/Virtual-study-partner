@@ -17,6 +17,10 @@ import {
 import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  VspCompanionAvatar,
+  VspStickerBadge,
+} from "@/components/shared/vsp-visual-world";
 import { usePersistentState } from "@/hooks/use-local-crud";
 import {
   calculateGoalProgress,
@@ -136,25 +140,48 @@ export function LiveDashboardWidgets() {
 
   return (
     <div className="space-y-7">
-      <section className="dashboard-welcome relative overflow-hidden rounded-3xl border border-primary/15 p-6 sm:p-8">
-        <div className="relative z-10 max-w-lg">
-          <p className="eyebrow">A LITTLE FOCUS GOES A LONG WAY</p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Make today a step forward.
+      <section className="dashboard-welcome vsp-glow-edge relative overflow-hidden rounded-3xl border border-primary/20 p-6 sm:p-8">
+        <div className="relative z-10 max-w-xl">
+          <div className="flex flex-wrap items-center gap-3">
+            <VspCompanionAvatar mood="idle" size={48} />
+            <VspStickerBadge tone="lime">Your next move</VspStickerBadge>
+          </div>
+          <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+            What are we learning today?
           </h2>
-          <p className="mt-3 max-w-md text-muted-foreground">
-            You don’t have to do it all. Pick one priority, find your focus, and
-            let the progress follow.
+          <p className="mt-2 max-w-md text-muted-foreground">
+            Capture notes, spin up a study deck in Learning Studio, or jump into
+            a quiet focus room. Back to focus whenever you&apos;re ready.
           </p>
-          <Link href="/focus" className={buttonVariants({ className: "mt-5" })}>
-            <Timer className="h-4 w-4" />
-            Let’s focus
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Link
+              href="/focus"
+              className={buttonVariants({
+                className: "vsp-gradient-violet-coral border-0 shadow-sm",
+              })}
+            >
+              <Timer className="h-4 w-4" />
+              Let’s focus
+            </Link>
+            <Link
+              href="/studio"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              <Sparkles className="h-4 w-4" />
+              Learning Studio
+            </Link>
+            <Link
+              href="/campus"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Study Campus
+            </Link>
+          </div>
         </div>
-        <div aria-hidden="true" className="focus-orbit hidden xl:flex">
+        <div aria-hidden="true" className="focus-orbit vsp-decorative hidden xl:flex">
           <div className="focus-orbit-inner">
             <BookOpen className="h-10 w-10" />
-            <span className="mt-3 text-sm font-medium">Room to grow</span>
+            <span className="mt-3 text-sm font-semibold">You made progress</span>
           </div>
           <span className="orbit-spark">
             <Sparkles className="h-6 w-6" />
