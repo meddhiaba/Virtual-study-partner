@@ -45,6 +45,7 @@ import {
   Compass,
   Bot,
   Workflow,
+  Plug,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -112,6 +113,7 @@ const NAV_SECTIONS = [
     items: [
       { label: "AI Agents", href: "/agents", icon: Bot },
       { label: "Workflows", href: "/workflows", icon: Workflow },
+      { label: "Integrations", href: "/integrations", icon: Plug },
     ],
   },
 ];

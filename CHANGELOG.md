@@ -4,6 +4,12 @@ All notable changes to Virtual Study Partner (VSP 2.0 & VSP 3.0) are documented 
 
 ## [Unreleased - develop/v3]
 
+### VSP 3.0 Phase 13 — Integration Marketplace & Meeting Intelligence (2026-11-29)
+- Added `supabase/migrations/0010_connectors_and_meetings_rls.sql` (7 RLS-protected tables).
+- Implemented Integration Marketplace (`/integrations`) with first-party catalog, OAuth state verification, and revocation.
+- Extended `/meetings` with Consent-Gated AI Meeting Assistant (timestamped segments, decisions, and review-required action items).
+- Verified `typecheck`, `lint`, `29/29` unit tests, and `48/48` Next.js routes.
+
 ### VSP 3.0 Phase 12 — Agents & Workflow Automation (2026-11-29)
 - Installed `inngest@4.27.0` and added `/api/inngest` durable workflow endpoint (`src/jobs/agent-workflow-jobs.ts`).
 - Added `supabase/migrations/0009_agents_and_workflows_rls.sql` (12 RLS-protected tables).

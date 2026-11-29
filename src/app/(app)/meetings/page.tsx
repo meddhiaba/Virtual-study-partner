@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { usePersistentState } from "@/hooks/use-local-crud";
+import { MeetingAssistantPanel } from "@/features/meetings/meeting-assistant-panel";
 
 interface MeetingRoom {
   id: string;
@@ -131,6 +132,8 @@ export default function MeetingsPage() {
           ))
         )}
       </div>
+
+      <MeetingAssistantPanel />
     </div>
   );
 }

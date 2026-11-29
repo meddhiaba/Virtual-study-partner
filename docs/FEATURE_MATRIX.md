@@ -45,9 +45,9 @@
 | 39 | Long-term AI memory | 11 | `/memory` | `memory_items`, `memory_provenance` | Unit (`personal-intelligence.test.ts`) | `Verified` | Opt-in, secret guard, provenance, expiry, export & deletion |
 | 40 | Adaptive learning | 11 | `/adaptive` | `learning_objectives`, `mastery_estimates`, `learning_recommendations` | Unit (`personal-intelligence.test.ts`) | `Verified` | FSRS + transparent mastery heuristic + manual override |
 | 41 | AI second brain | 11 | `/brain` | `knowledge_links` | Unit (`personal-intelligence.test.ts`) | `Verified` | Capture inbox, inferred vs user-approved links |
-| 42 | AI meeting assistant | 13 | `/meetings` | `meeting_consents`, `transcripts`, `transcript_segments`, `meeting_summaries` | Planned | `Not started` | Consent gate, timestamps, action proposals |
+| 42 | AI meeting assistant | 13 | `/meetings` | `meeting_consents`, `transcripts`, `transcript_segments`, `meeting_summaries` | Unit (`connectors-and-meetings.test.ts`) | `Verified` | Consent gate, timestamped segments, action proposals, manual fallback |
 | 43 | Multi-agent collaboration | 12 | `/agents` | `agent_runs`, `agent_steps` | Unit (`agents-and-workflows.test.ts`) | `Verified` | Bounded supervisor delegation & scope intersection |
-| 44 | Integration marketplace | 13 | `/integrations` | `connector_catalog`, `connector_accounts`, `connector_sync_state` | Planned | `Not started` | First-party catalog, OAuth, revoke |
+| 44 | Integration marketplace | 13 | `/integrations` | `connector_catalog`, `connector_accounts`, `connector_sync_state` | Unit (`connectors-and-meetings.test.ts`) | `Verified` | First-party catalog, OAuth state check, revoke & env-required handling |
 | 45 | Personal AI knowledge base | 11 | `/knowledge` | `knowledge_collections`, `knowledge_sources` | Unit (`personal-intelligence.test.ts`) | `Verified` | Deduplication, scoped retrieval, citations, deletion propagation |
 | 46 | Advanced offline mode | 14 | `/offline`, AppShell | `sync_mutations` | Planned | `Not started` | IndexedDB outbox + Yjs CRDT evaluation |
 | 47 | AI workspace builder | 14 | `/builder` | `workspace_templates`, `workspace_blueprints` | Planned | `Not started` | NL → validated blueprint + preview + undo |
