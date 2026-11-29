@@ -49,5 +49,5 @@
 | `@xyflow/react` + `@dnd-kit/*` + `ts-fsrs` + `pdf-lib` | `Installed` | MIT | Visual graphs, Kanban, FSRS spaced repetition, PDF utilities |
 | `motion` + `next-themes` + `sonner` + `lucide-react` | `Installed` | MIT / ISC | Animations, theming, toasts, icons |
 | `inngest` | `4.27.0` (`Installed` & `Used` → Phase 12) | Apache-2.0 | Durable execution for agents, workflows, and background jobs |
-| `yjs` + `y-indexeddb` + `idb` | `13.6.33` / `9.0.12` / `8.0.4` (`Candidate` → Phase 14) | MIT / ISC | CRDT collaborative sync & partitioned IndexedDB offline outbox |
+| `yjs` + `y-indexeddb` + `idb` | `13.6.33` / `9.0.12` / `8.0.4` (`Installed` & `Used` → Phase 14) | MIT / ISC | CRDT collaborative sync & partitioned IndexedDB offline outbox |
 | `promptfoo` | `0.126.0` (`Candidate` → Phase 12) | MIT | Bounded synthetic AI quality & prompt-injection regression suites |

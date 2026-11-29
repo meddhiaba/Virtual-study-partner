@@ -46,6 +46,8 @@ import {
   Bot,
   Workflow,
   Plug,
+  WifiOff,
+  Wand2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -114,6 +116,8 @@ const NAV_SECTIONS = [
       { label: "AI Agents", href: "/agents", icon: Bot },
       { label: "Workflows", href: "/workflows", icon: Workflow },
       { label: "Integrations", href: "/integrations", icon: Plug },
+      { label: "Offline Sync", href: "/offline", icon: WifiOff },
+      { label: "Workspace Builder", href: "/builder", icon: Wand2 },
     ],
   },
 ];

@@ -4,6 +4,13 @@ All notable changes to Virtual Study Partner (VSP 2.0 & VSP 3.0) are documented 
 
 ## [Unreleased - develop/v3]
 
+### VSP 3.0 Phase 14 — Advanced Offline PWA & Workspace Builder (2026-11-29)
+- Installed `idb@8.0.4`, `yjs@13.6.33`, and `y-indexeddb@9.0.12`.
+- Added `supabase/migrations/0011_offline_sync_and_builder_rls.sql` (3 RLS-protected tables).
+- Implemented Advanced Offline Sync (`/offline`) with partitioned outbox, idempotent replay, conflict & revocation checks, and Yjs CRDT merge.
+- Implemented AI Workspace Builder (`/builder`) with Zod-validated blueprints, preview, undo, and code-injection guards.
+- Verified `typecheck`, `lint`, `32/32` unit tests, and `50/50` Next.js routes.
+
 ### VSP 3.0 Phase 13 — Integration Marketplace & Meeting Intelligence (2026-11-29)
 - Added `supabase/migrations/0010_connectors_and_meetings_rls.sql` (7 RLS-protected tables).
 - Implemented Integration Marketplace (`/integrations`) with first-party catalog, OAuth state verification, and revocation.

@@ -14,8 +14,8 @@
 | Phase 11 | Personal intelligence & adaptive learning | `Verified` | `vsp-v3-phase-11` | Features 39, 40, 41, 45; `0008` RLS migration; 22/22 tests; 44/44 routes |
 | Phase 12 | Agents & workflow automation | `Verified` | `vsp-v3-phase-12` | Features 37, 38, 43; Inngest 4.27.0; `0009` RLS migration; 27/27 tests; 47/47 routes |
 | Phase 13 | Integration marketplace & meeting intelligence | `Verified` | `vsp-v3-phase-13` | Features 42, 44; `0010` RLS migration; 29/29 tests; 48/48 routes |
-| Phase 14 | Advanced offline PWA & workspace builder | `In progress` | — | Features 46, 47 |
-| Phase 15 | Production readiness | `Not started` | — | Full QA, security, Strix/Promptfoo, staging & PR to `main` |
+| Phase 14 | Advanced offline PWA & workspace builder | `Verified` | `vsp-v3-phase-14` | Features 46, 47; Yjs + idb; `0011` RLS migration; 32/32 tests; 50/50 routes |
+| Phase 15 | Production readiness | `In progress` | — | Full QA, Playwright E2E, security review, & release candidate |
 
 ## V3 Phase 0 Summary (2026-11-29)
 - **Completed:** Branched `develop/v3` from `develop/v2` (`191090e`), preserved uncommitted Phase 12 design refresh (`e153774`), tagged `vsp-v3-baseline`, verified `typecheck`, `lint`, and `18/18` Vitest unit tests.

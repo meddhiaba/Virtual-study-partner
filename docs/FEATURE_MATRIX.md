@@ -49,5 +49,5 @@
 | 43 | Multi-agent collaboration | 12 | `/agents` | `agent_runs`, `agent_steps` | Unit (`agents-and-workflows.test.ts`) | `Verified` | Bounded supervisor delegation & scope intersection |
 | 44 | Integration marketplace | 13 | `/integrations` | `connector_catalog`, `connector_accounts`, `connector_sync_state` | Unit (`connectors-and-meetings.test.ts`) | `Verified` | First-party catalog, OAuth state check, revoke & env-required handling |
 | 45 | Personal AI knowledge base | 11 | `/knowledge` | `knowledge_collections`, `knowledge_sources` | Unit (`personal-intelligence.test.ts`) | `Verified` | Deduplication, scoped retrieval, citations, deletion propagation |
-| 46 | Advanced offline mode | 14 | `/offline`, AppShell | `sync_mutations` | Planned | `Not started` | IndexedDB outbox + Yjs CRDT evaluation |
-| 47 | AI workspace builder | 14 | `/builder` | `workspace_templates`, `workspace_blueprints` | Planned | `Not started` | NL → validated blueprint + preview + undo |
+| 46 | Advanced offline mode | 14 | `/offline`, AppShell | `sync_mutations` | Unit (`offline-and-builder.test.ts`) | `Verified` | Partitioned outbox, Yjs CRDT merge, conflict & revocation guards |
+| 47 | AI workspace builder | 14 | `/builder` | `workspace_templates`, `workspace_blueprints` | Unit (`offline-and-builder.test.ts`) | `Verified` | NL → validated JSON blueprint, preview, undo, code-injection guard |
