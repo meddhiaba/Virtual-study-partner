@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner (VSP 2.0, VSP 3.0 & VSP 4.0) are do
 
 ## [Unreleased - develop/v4]
 
+### VSP 4.0 Phase 20 — Production Readiness & Release Candidate (2026-11-29)
+- Added `tests/e2e/v4-surfaces.spec.ts` covering `/studio`, `/academics`, `/exams`, `/schedule-inbox`, `/library`, `/campus`, and `/settings` at `1440px` and `375px` widths plus Arabic RTL verification.
+- Verified `typecheck`, `lint`, `48/48` Vitest unit tests, `14/14` Playwright E2E tests (`VSP_E2E_PORT=3105`), `57/57` Next.js build routes, and `95` SQL RLS tables across `0001`–`0016`.
+- Recorded final release candidate status in `docs/phases/v4-phase-20.md` (`main` untouched pending owner approval).
+
 ### VSP 4.0 Phase 19 — Inclusive UX & Competitive Validation (`E26`–`E27`) (2026-11-29)
 - Added `supabase/migrations/0016_inclusive_preferences_rls.sql` (`preferred_locale`, `tutor_style`, `low_bandwidth_mode`).
 - Implemented EN/FR/AR RTL message catalogs, `Intl` locale formatting, Tunisian Arabic tutor style config, and `InclusivePreferencesPanel` in `/settings`.

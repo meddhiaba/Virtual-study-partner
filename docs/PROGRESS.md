@@ -16,7 +16,7 @@
 | Phase 17 | Intelligent planner, knowledge & research (`E15`, `E22`–`E25`) | `Verified` | `vsp-v4-phase-17` | `/schedule-inbox`, `/library`, `0014` RLS migration (5 tables), `43/43` Vitest, `56` routes |
 | Phase 18 | Virtual Study Campus (`E16`–`E21`) | `Verified` | `vsp-v4-phase-18` | `/campus`, `0015` RLS migration (6 tables), `46/46` Vitest, `57` routes |
 | Phase 19 | Inclusive UX & competitive validation (`E26`–`E27`) | `Verified` | `vsp-v4-phase-19` | EN/FR/AR RTL, Tunisian AR tutor, low-bandwidth mode, `0016` migration, `48/48` Vitest |
-| Phase 20 | Production readiness & release candidate | `Not started` | — | Pending |
+| Phase 20 | Production readiness & release candidate | `Verified` | `vsp-v4-phase-20` | `48/48` Vitest, `14/14` E2E, `57/57` routes, `95` RLS tables; RC ready on `develop/v4` |
 
 ## V4 Phase 0 Summary (2026-11-29)
 - **Completed:** Created `develop/v4` from `vsp-v3-phase-15` (`164f0cb`), tagged `vsp-v4-baseline`, verified `typecheck`, `lint`, and `32/32` Vitest unit tests, and authored V4 documentation (`AUDIT.md`, `PRD.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `SECURITY.md`, `TOOLS.md`, `MIGRATION.md`, `BENCHMARKS.md`, `FEATURE_MATRIX.md`, `docs/phases/v4-phase-00.md`).
