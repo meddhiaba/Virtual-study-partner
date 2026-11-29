@@ -1,8 +1,17 @@
 # Changelog
 
-All notable changes to Virtual Study Partner 2.0 (VSP 2.0) are documented in this file.
+All notable changes to Virtual Study Partner (VSP 2.0 & VSP 3.0) are documented in this file.
 
-## [Unreleased - develop/v2]
+## [Unreleased - develop/v3]
+
+### VSP 3.0 Phase 0 — Repository Audit & Environment Prep (2026-11-29)
+- Branched `develop/v3` from `develop/v2` (`191090e`) and preserved uncommitted V2 Phase 12 design refresh (`e153774`).
+- Tagged `vsp-v3-baseline` at `191090e` while keeping `vsp-v1-baseline`, `develop/v2`, and `main` untouched.
+- Audited V2 codebase & V3 attack surfaces (`docs/AUDIT.md`, `docs/MIGRATION.md`, `docs/SECURITY.md`).
+- Authored V3 specifications: `docs/PRD.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/TOOLS.md`, `docs/FEATURE_MATRIX.md`, `docs/AGENT_ARCHITECTURE.md`, `docs/WORKFLOW_ENGINE.md`, `docs/MEMORY_AND_PRIVACY.md`, `docs/AI_EVALUATIONS.md`, `docs/OFFLINE_SYNC.md`, `docs/CONNECTORS.md`, `docs/phases/v3-phase-00.md`.
+- Verified MCP servers (`supabase_mcp`, `context7_context7`, `sentry_sentry`, `figma_figma`, `postman_postman`) and candidate V3 packages (`inngest@4.27.0`, `yjs@13.6.33`, `y-indexeddb@9.0.12`, `promptfoo@0.126.0`, `idb@8.0.4`).
+
+## [VSP 2.0 - develop/v2]
 
 ### Phase 12 - Modern study workspace design (2026-11-28)
 - Redesigned the landing page with a split hero, interactive task/flashcard previews, and clearer study workflows.

@@ -1,23 +1,15 @@
-# VSP 2.0 Security Architecture & Audit (`docs/SECURITY.md`)
+# VSP 3.0 Security Architecture & Audit (`docs/SECURITY.md`)
 
-## 1. VSP 1.0 Remediation Summary
-All 10 findings from `docs/AUDIT.md` are eliminated by replacing the Express/MongoDB backend with Next.js App Router + Supabase Auth + PostgreSQL RLS:
-- **AUD-01 / AUD-02 (Unauthenticated & IDOR Fiches):** Replaced by Supabase Auth session verification + PostgreSQL RLS policies keyed on `auth.uid()` and `workspace_members`.
-- **AUD-03 (Unauthenticated AI):** Replaced by server-side `requireAuth()` + workspace quota enforcement in `/api/ai/*` and Server Actions.
-- **AUD-04 / AUD-05 (Public `/uploads` & Unsafe Multer):** Replaced by private Supabase Storage buckets, MIME/size/magic-byte validation, UUID object keys, and short-lived signed URLs (`createSignedUrl`).
-- **AUD-06 (Flashcard IDOR & TOCTOU):** Replaced by RLS policies + atomic server-side ownership checks before mutation.
-- **AUD-07 (Unauthenticated Socket.IO & Wildcard CORS):** Replaced by authenticated Supabase Realtime channels + LiveKit server-signed participant tokens.
-- **AUD-08 / AUD-09 (Broken Admin & Deprecated Gemini):** Replaced by workspace RBAC (`owner`, `admin`, `member`, `viewer`) and Vercel AI SDK with current models (`gemini-2.5-flash` / configurable via env).
+## 1. V1 & V2 Baseline Controls
+- All 10 V1 findings (`AUD-01`..`AUD-10`) remain remediated via Supabase Auth, PostgreSQL RLS, private Storage signed URLs, Zod validation, SSRF URL guards, and server-side LiveKit tokens.
+- `SUPABASE_SERVICE_ROLE_KEY`, AI provider keys, and OAuth client secrets are strictly server-only.
 
----
-
-## 2. Defense-in-Depth Controls
-
-1. **Authentication & Sessions:** Supabase Auth (PKCE, HTTP-only cookies via `@supabase/ssr`), email verification, secure password reset, MFA-ready.
-2. **Row-Level Security (RLS):** Enabled on every user/workspace table. Service-role key (`SUPABASE_SERVICE_ROLE_KEY`) is strictly server-only and never exposed to client bundles.
-3. **Input Validation:** Zod schemas on all Server Actions and Route Handlers.
-4. **Rich-Text & Diagram XSS Prevention:** Tiptap JSON storage + DOMPurify/strict schema sanitization on HTML/Mermaid/SVG output.
-5. **SSRF Protection:** URL fetcher validates protocol (`https:` only), blocks private/loopback/link-local IP ranges (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.0.0/16`, `::1`, etc.), and enforces timeouts & response size caps.
-6. **AI Prompt Injection Defense:** Retrieved documents and web pages are wrapped as untrusted data delimiters; tool/mutation proposals (tasks, calendar events) require explicit user approval before execution.
-7. **HTTP Security Headers:** Configured in `next.config.ts` (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, CSP).
-8. **Secrets & Logging:** Environment variables validated via Zod (`src/lib/env.ts`); Sentry `beforeSend` scrubs tokens, cookies, and document contents.
+## 2. V3 Agentic, Workflow, Memory, Meeting, Offline & Connector Controls
+1. **Central Typed Tool Registry:** Every agent tool declares Zod input/output schemas, capability ID, risk level (`read`, `low_write`, `high_write`), required scopes, cost estimate, and timeout. Runtime agents have **zero** access to shell execution, raw SQL, arbitrary URLs, or development MCP credentials.
+2. **Payload-Bound Approvals:** High-risk mutations (external messages, sharing, connector writes, destructive edits, paid actions) pause the run (`waiting_approval`) and issue an approval record bound to the exact action payload hash and expiry timestamp. Editing the payload invalidates approval and requires re-approval.
+3. **Budgets, Recursion & Kill Switch:** Per-run and per-user limits on steps, tokens, elapsed time, fan-out depth, and concurrent jobs. Zero paid budget by default. Workspace-level emergency kill switch halts all automations immediately.
+4. **Principal-Filtered Retrieval & Memory:** Personal KB (`pgvector` + lexical) and Long-Term Memory filter by `auth.uid()` and current `workspace_members` role before returning text. Deleting a source or memory item invalidates derived chunks/embeddings.
+5. **Meeting Consent Gate:** Audio/video transcription and AI summarization cannot start until participant consent is recorded in `meeting_consents`. Users can stop recording and delete transcripts/summaries at any time.
+6. **Integration Marketplace Security:** OAuth state/PKCE verification, least-privilege scopes, server-only token storage, webhook signature verification, and immediate token revocation on disconnect.
+7. **Offline Cache Isolation:** IndexedDB caches and mutation outboxes are partitioned by `user_id` + `workspace_id`, cleared on logout, and re-authorized on reconnect (rejecting stale or revoked permissions).
+8. **AI Workspace Builder:** Translates natural language into a versioned JSON blueprint validated by Zod; never generates or executes arbitrary code.

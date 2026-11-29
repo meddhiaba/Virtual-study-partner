@@ -1,29 +1,36 @@
-# VSP 1.0 → VSP 2.0 Migration Strategy (`docs/MIGRATION.md`)
+# VSP 1.0 → VSP 2.0 → VSP 3.0 Migration Strategy (`docs/MIGRATION.md`)
 
-## 1. Baseline Preservation
-- **Git Baseline:** Original `main` commit `c6d739732305976b6c3cbac5c619e4e89d8297f2` is tagged as `vsp-v1-baseline` and pushed to `origin`.
-- **`main` Branch:** Remains untouched until Phase 11 final release approval.
+## 1. Baseline Preservation & Branch Lineage
+- **VSP 1.0 Baseline:** `main` commit `c6d739732305976b6c3cbac5c619e4e89d8297f2` tagged `vsp-v1-baseline`. `main` remains untouched until final release approval.
+- **VSP 2.0 Checkpoint:** `develop/v2` HEAD `191090ebab065d3cc30a28898c79c3fecffa5cfa` (with tags `vsp-v2-phase-00` through `vsp-v2-phase-11`), tagged `vsp-v3-baseline`.
+- **VSP 3.0 Development Branch:** `develop/v3` branched from `develop/v2` (`191090e`) with the user's uncommitted Phase 12 design refresh preserved in commit `e153774`.
 
-## 2. Data Model Mapping (MongoDB/Prisma → Supabase PostgreSQL)
+## 2. Verified VSP 2.0 Inventory (Carried Forward)
+- **Framework:** Next.js `16.4.6` (App Router), React `19.3.0`, TypeScript `^5` (strict), Tailwind CSS `4.3.3`, Motion `14.14.0`, Lucide React, Sonner, `next-themes`.
+- **Routes Implemented (40 Next.js build routes):**
+  - Public & Auth: `/`, `/login`, `/register`, `/forgot-password`, `/auth/callback`, `/manifest.webmanifest`
+  - App Shell: `/dashboard`, `/onboarding`, `/tasks`, `/calendar`, `/focus`, `/habits`, `/goals`, `/notes`, `/courses`, `/documents`, `/flashcards`, `/quizzes`, `/ai`, `/groups`, `/messages`, `/meetings`, `/whiteboard`, `/visuals`, `/github`, `/tools/pdf`, `/voice`, `/research`, `/video`, `/analytics`, `/notifications`, `/settings`
+  - API Routes: `/api/health`, `/api/ai/chat`, `/api/github/analyze`, `/api/livekit/token`, `/api/integrations/ics`
+- **Database Migrations (7 SQL files, 42 tables with RLS):**
+  - `0001_foundation_workspaces_rls.sql` (`profiles`, `workspaces`, `workspace_members`, `workspace_invitations`, `activity_events`)
+  - `0002_productivity_modules_rls.sql` (`projects`, `goals`, `goal_milestones`, `tasks`, `subtasks`, `calendar_events`, `focus_sessions`, `habits`, `habit_logs`)
+  - `0003_knowledge_learning_rls.sql` (`courses`, `course_chapters`, `notes`, `documents`, `flashcard_decks`, `flashcards`, `flashcard_reviews`, `quizzes`, `quiz_questions`, `quiz_attempts`)
+  - `0004_ai_and_rag_rls.sql` (`document_chunks`, `ai_conversations`, `ai_messages`, `ai_usage_logs`, `ai_quotas`)
+  - `0005_collaboration_rls.sql` (`study_groups`, `group_memberships`, `conversations`, `messages`, `meetings`, `resource_shares`, `whiteboards`)
+  - `0006_visual_and_jobs_rls.sql` (`knowledge_graphs`, `generated_diagrams`, `background_jobs`)
+  - `0007_engagement_analytics_integrations_rls.sql` (`notifications`, `push_subscriptions`, `user_achievements`, `external_integrations`)
+- **Automated Tests:** 6 Vitest unit test files (18/18 passing), 2 Playwright E2E specs (10/10 passing locally).
 
-| VSP 1.0 Model | VSP 2.0 PostgreSQL Table(s) | Transformation Notes |
+## 3. V1 → V2 → V3 Data Migration Plan
+| VSP 1.0 Model | VSP 2.0/3.0 PostgreSQL Table(s) | Transformation Notes |
 |---|---|---|
-| `Utilisateur` | `auth.users` + `public.profiles` + `public.workspaces` + `public.workspace_members` | Each legacy user receives a Personal Workspace (`owner`). Legacy `ADMIN` maps to platform/workspace role. |
-| `Fiche` + `FicheContent` | `public.notes` (and/or `public.documents`) | `FicheType.PUBLIC` → workspace/public share visibility; `PRIVE` → private workspace. `FicheContent` blocks merged into ordered Tiptap JSON + attachment refs. |
-| `Media` | `public.documents` + Supabase Storage (`workspace-files` private bucket) | Local `/uploads/*` files re-uploaded to private Storage with UUID keys and signed URLs. |
-| `Meet` | `public.meetings` | `lien`, `date`, `heure` converted to `starts_at` TIMESTAMPTZ + LiveKit room metadata. |
-| `FlashcardSet` | `public.flashcard_decks` | Scoped to `workspace_id` and `created_by`. |
-| `Flashcard` | `public.flashcards` | Initialized with default FSRS state (`stability=0`, `difficulty=0`, `state=0`, `due=now()`). |
-| `FlashcardAttempt` | `public.flashcard_reviews` | Mapped to FSRS review log (`rating` derived from `correct`: `true` → `Good(3)`, `false` → `Again(1)`). |
-| `Progression` | Computed / `public.user_stats` | Recomputed deterministically from `flashcard_reviews` to guarantee integrity. |
+| `Utilisateur` | `auth.users` + `public.profiles` + `public.workspaces` + `public.workspace_members` | Each legacy user receives a Personal Workspace (`owner`). |
+| `Fiche` + `FicheContent` | `public.notes` + `public.knowledge_sources` | `FicheType.PUBLIC` → workspace share; `PRIVE` → private workspace. Indexed into `knowledge_collections` in V3. |
+| `Media` | `public.documents` + Supabase Storage (`workspace-files`) | Private bucket with UUID keys and short-lived signed URLs. |
+| `Meet` | `public.meetings` + `public.meeting_consents` | `starts_at` TIMESTAMPTZ + LiveKit room metadata + V3 consent tracking. |
+| `FlashcardSet` / `Flashcard` / `Attempt` | `flashcard_decks`, `flashcards`, `flashcard_reviews` | FSRS state (`ts-fsrs`) + V3 `mastery_estimates`. |
+| `Progression` | `public.user_achievements` + `public.mastery_estimates` | Recomputed deterministically from verified activity. |
 
-## 3. Password & Authentication Migration
-- **Never** copy or trust legacy `bcryptjs` hashes directly into custom auth.
-- Users are provisioned in `auth.users` via Supabase Admin API (`email_confirm: true` for verified emails) with a **mandatory secure password reset flow** (`resetPasswordForEmail`) on first VSP 2.0 sign-in, or OAuth linking.
-
-## 4. Non-Destructive Migration Script Plan
-When production MongoDB data is exported:
-1. **ID Mapping Table:** Maintain a deterministic `legacy_id -> uuid_v4` mapping JSON/table so re-runs are idempotent.
-2. **Dry-Run Mode (`--dry-run`):** Validates all records, foreign keys, and file checksums without writing to PostgreSQL.
-3. **Integrity Checks:** Verify row counts (`users`, `fiches`, `flashcards`, `attempts`) and orphan checks post-import.
-4. **Rollback Procedure:** Wrap workspace/table inserts in a transaction or tag migrated rows with `migrated_from_v1 = true` for clean targeted rollback.
+## 4. Password & Non-Destructive Cutover
+- Never copy legacy `bcryptjs` hashes; provision via Supabase Admin API with mandatory `resetPasswordForEmail` or OAuth linking.
+- Any production data migration uses deterministic `legacy_id -> uuid_v4` mapping, `--dry-run` validation, row-count integrity checks, and transactional rollback.
