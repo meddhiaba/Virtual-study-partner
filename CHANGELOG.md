@@ -4,6 +4,10 @@ All notable changes to Virtual Study Partner (VSP 2.0 & VSP 3.0) are documented 
 
 ## [Unreleased - develop/v3]
 
+### VSP 3.0 Phases 1–10 Reconciliation (2026-11-29)
+- Verified all 36 carried-forward V2 features across 40 Next.js routes, 7 SQL RLS migrations (42 tables), `typecheck`, `lint`, `vitest run` (18/18), and `next build`.
+- Recorded reconciliation evidence in `docs/phases/v3-phases-01-10.md`.
+
 ### VSP 3.0 Phase 0 — Repository Audit & Environment Prep (2026-11-29)
 - Branched `develop/v3` from `develop/v2` (`191090e`) and preserved uncommitted V2 Phase 12 design refresh (`e153774`).
 - Tagged `vsp-v3-baseline` at `191090e` while keeping `vsp-v1-baseline`, `develop/v2`, and `main` untouched.
