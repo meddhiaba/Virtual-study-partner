@@ -4,6 +4,13 @@ All notable changes to Virtual Study Partner (VSP 2.0 & VSP 3.0) are documented 
 
 ## [Unreleased - develop/v3]
 
+### VSP 3.0 Phase 12 — Agents & Workflow Automation (2026-11-29)
+- Installed `inngest@4.27.0` and added `/api/inngest` durable workflow endpoint (`src/jobs/agent-workflow-jobs.ts`).
+- Added `supabase/migrations/0009_agents_and_workflows_rls.sql` (12 RLS-protected tables).
+- Implemented Autonomous AI Agents (`/agents`), Multi-Agent Supervisor, Payload-Bound Approvals, and Visual Workflow Studio (`/workflows`) with DAG cycle detection.
+- Added `promptfoo.yaml` synthetic red-team config and `tests/unit/agents-and-workflows.test.ts` (5 safety/runtime tests).
+- Verified `typecheck`, `lint`, `27/27` unit tests, and `47/47` Next.js routes.
+
 ### VSP 3.0 Phase 11 — Personal Intelligence & Adaptive Learning (2026-11-29)
 - Added `supabase/migrations/0008_personal_intelligence_rls.sql` (8 RLS-protected tables).
 - Implemented Personal AI Knowledge Base (`/knowledge`), Long-Term AI Memory (`/memory`), AI Second Brain (`/brain`), and Adaptive Learning (`/adaptive`).

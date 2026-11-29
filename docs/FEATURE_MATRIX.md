@@ -40,13 +40,13 @@
 | 34 | AI flowchart & diagram generation | 7 | `/visuals` | `generated_diagrams` | Unit | `Verified` | Mermaid validator & sanitizer |
 | 35 | Voice-enabled AI assistant | 8 | `/voice` | `ai_conversations` | UI | `Verified` | Web Speech STT/TTS + mic permission |
 | 36 | AI web research & resources | 8 | `/research` | `ai_conversations` | Unit | `Verified` | SSRF-guarded search + citations |
-| 37 | Autonomous AI agents | 12 | `/agents` | `agent_definitions`, `agent_runs`, `agent_steps`, `agent_tool_grants`, `action_approvals`, `run_events` | Planned | `Not started` | Typed tool registry, budgets, pause/cancel |
-| 38 | Visual workflow automation | 12 | `/workflows` | `workflow_definitions`, `workflow_versions`, `workflow_runs`, `workflow_step_runs`, `trigger_subscriptions`, `idempotency_records` | Planned | `Not started` | React Flow DAG + Inngest durable execution |
+| 37 | Autonomous AI agents | 12 | `/agents` | `agent_definitions`, `agent_runs`, `agent_steps`, `agent_tool_grants`, `action_approvals`, `run_events` | Unit (`agents-and-workflows.test.ts`) | `Verified` | Typed tool registry, budgets, kill switch, payload-bound approvals |
+| 38 | Visual workflow automation | 12 | `/workflows`, `/api/inngest` | `workflow_definitions`, `workflow_versions`, `workflow_runs`, `workflow_step_runs`, `trigger_subscriptions`, `idempotency_records` | Unit (`agents-and-workflows.test.ts`) | `Verified` | React Flow DAG, cycle guard, Inngest 4.27.0 durable execution |
 | 39 | Long-term AI memory | 11 | `/memory` | `memory_items`, `memory_provenance` | Unit (`personal-intelligence.test.ts`) | `Verified` | Opt-in, secret guard, provenance, expiry, export & deletion |
 | 40 | Adaptive learning | 11 | `/adaptive` | `learning_objectives`, `mastery_estimates`, `learning_recommendations` | Unit (`personal-intelligence.test.ts`) | `Verified` | FSRS + transparent mastery heuristic + manual override |
 | 41 | AI second brain | 11 | `/brain` | `knowledge_links` | Unit (`personal-intelligence.test.ts`) | `Verified` | Capture inbox, inferred vs user-approved links |
 | 42 | AI meeting assistant | 13 | `/meetings` | `meeting_consents`, `transcripts`, `transcript_segments`, `meeting_summaries` | Planned | `Not started` | Consent gate, timestamps, action proposals |
-| 43 | Multi-agent collaboration | 12 | `/agents` | `agent_runs`, `agent_steps` | Planned | `Not started` | Bounded supervisor delegation |
+| 43 | Multi-agent collaboration | 12 | `/agents` | `agent_runs`, `agent_steps` | Unit (`agents-and-workflows.test.ts`) | `Verified` | Bounded supervisor delegation & scope intersection |
 | 44 | Integration marketplace | 13 | `/integrations` | `connector_catalog`, `connector_accounts`, `connector_sync_state` | Planned | `Not started` | First-party catalog, OAuth, revoke |
 | 45 | Personal AI knowledge base | 11 | `/knowledge` | `knowledge_collections`, `knowledge_sources` | Unit (`personal-intelligence.test.ts`) | `Verified` | Deduplication, scoped retrieval, citations, deletion propagation |
 | 46 | Advanced offline mode | 14 | `/offline`, AppShell | `sync_mutations` | Planned | `Not started` | IndexedDB outbox + Yjs CRDT evaluation |

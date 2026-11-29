@@ -43,6 +43,8 @@ import {
   BrainCircuit,
   Lightbulb,
   Compass,
+  Bot,
+  Workflow,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -103,6 +105,13 @@ const NAV_SECTIONS = [
       { label: "AI Memory", href: "/memory", icon: BrainCircuit },
       { label: "Second Brain", href: "/brain", icon: Lightbulb },
       { label: "Adaptive Study", href: "/adaptive", icon: Compass },
+    ],
+  },
+  {
+    title: "Agents & Automation",
+    items: [
+      { label: "AI Agents", href: "/agents", icon: Bot },
+      { label: "Workflows", href: "/workflows", icon: Workflow },
     ],
   },
 ];
