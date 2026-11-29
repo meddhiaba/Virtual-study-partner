@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { usePersistentState } from "@/hooks/use-local-crud";
 import { ActiveTabPill } from "@/components/ui/motion";
+import { InclusivePreferencesPanel } from "@/lib/i18n/preferences-context";
 import { cn } from "@/lib/utils";
 
 type TabId = "general" | "appearance" | "data";
@@ -223,6 +224,8 @@ export default function SettingsPage() {
           </div>
         </div>
       )}
+
+      <InclusivePreferencesPanel />
     </div>
   );
 }

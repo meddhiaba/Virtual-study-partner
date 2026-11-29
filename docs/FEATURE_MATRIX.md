@@ -84,5 +84,5 @@
 | E23 | Eisenhower priority matrix | 17 | 2, 6 | `/schedule-inbox`, `/tasks` | `tasks` | `Verified` | 4-quadrant priority mapping (`scheduler-and-research.test.ts`) |
 | E24 | Academic research assistant | 17 | 8, 36, 37, 45 | `/library` | `research_references` | `Verified` | DOI deduplication, BibTeX export, rejects unverified citations (`scheduler-and-research.test.ts`) |
 | E25 | Advanced data import & export | 17 | 12, 13, 16, 27, 46 | `/library`, `/settings` | `import_export_jobs` | `Verified` | Versioned `vsp-4.0` dry-run validation (`scheduler-and-research.test.ts`) |
-| E26 | Multilingual UI & AI assistance | 19 | 7, 21, 22 | All routes | `profiles` (locale prefs) | `Not started` | EN/FR/AR RTL layouts, locale formatting, optional Tunisian Arabic tutor style |
-| E27 | Low-bandwidth mode | 19 | 21, 26, 46 | All routes | `profiles` (bandwidth prefs) | `Not started` | Reduced media, text-only alternatives, throttled-network usability |
+| E26 | Multilingual UI & AI assistance | 19 | 7, 21, 22 | All routes, `/settings` | `profiles` (locale prefs) | `Verified` | EN/FR/AR RTL layouts, `Intl` formatting, Tunisian AR tutor (`inclusive-ux.test.ts`) |
+| E27 | Low-bandwidth mode | 19 | 21, 26, 46 | All routes, `/settings` | `profiles` (bandwidth prefs) | `Verified` | Opt-in low-bandwidth preference & DOM attribute (`0016` migration, `InclusivePreferencesPanel`) |

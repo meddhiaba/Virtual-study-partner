@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner (VSP 2.0, VSP 3.0 & VSP 4.0) are do
 
 ## [Unreleased - develop/v4]
 
+### VSP 4.0 Phase 19 — Inclusive UX & Competitive Validation (`E26`–`E27`) (2026-11-29)
+- Added `supabase/migrations/0016_inclusive_preferences_rls.sql` (`preferred_locale`, `tutor_style`, `low_bandwidth_mode`).
+- Implemented EN/FR/AR RTL message catalogs, `Intl` locale formatting, Tunisian Arabic tutor style config, and `InclusivePreferencesPanel` in `/settings`.
+- Added `tests/unit/inclusive-ux.test.ts` (including closed-loop benchmark; `48/48` total passing) and updated `docs/BENCHMARKS.md` and `docs/LOCALIZATION.md`.
+
 ### VSP 4.0 Phase 18 — Virtual Study Campus (`E16`–`E21`) (2026-11-29)
 - Added `supabase/migrations/0015_virtual_study_campus_rls.sql` (6 RLS-protected tables).
 - Implemented `/campus` (`StudyCampusView`) and `campus-engine.ts` for focus rooms, mutual-consent accountability partners, idempotent multiplayer quizzes, opt-in public flashcard library, community moderation, and group challenges.

@@ -22,5 +22,8 @@
 | **Notion** | https://www.notion.com/ | 2026-11-29 | Connected notes, databases, AI Q&A, portable export | Official product page | `12`, `E22`, `E25` | Versioned JSON/Markdown export & dry-run import preserve relationships |
 | **n8n** | https://n8n.io/ | 2026-11-29 | Visual node-based workflow automation & triggers | Official product page | `38` | React Flow DAG editor + Inngest durable execution |
 
-## Measured Benchmark Runs (To Be Populated in Phase 19)
-- *Closed-loop scenario (Document → Studio Artifact → Timed Practice → Mastery → Schedule Proposal → Focus Session → Export):* Pending Phase 19 execution.
+## Measured Benchmark Runs (Phase 19 Verification — 2026-11-29)
+- **Closed-Loop Scenario (`tests/unit/inclusive-ux.test.ts`):** Verified end-to-end flow: source document → Learning Studio presentation (`2` slides) → timed exam submission (`0/1`) → topic mastery update (`weak`) → constraint-aware schedule proposal (`8:00–9:00`, preserving pinned `9:00–11:00` event).
+- **Multilingual & RTL (`E26`):** Verified EN (`ltr`), FR (`ltr`), and AR (`rtl`) message catalogs, `Intl` date/number formatting, and Tunisian Arabic tutor instruction with accuracy disclaimer.
+- **Professional Profile Isolation (`E09`):** Verified one-click hide toggle on `/academics` without affecting core productivity modules.
+- **Scope Note:** No unverified competitor superiority claims are made; external live provider synthesis (`E01` TTS, `E07` remote OCR) remains explicitly marked `blocked` without API credentials.
