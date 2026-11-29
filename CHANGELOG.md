@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner (VSP 2.0 & VSP 3.0) are documented 
 
 ## [Unreleased - develop/v3]
 
+### VSP 3.0 Phase 15 — Production Readiness & Release Candidate (2026-11-29)
+- Added `tests/e2e/v3-surfaces.spec.ts` covering all 9 V3 hubs at desktop and 375px mobile widths.
+- Verified `typecheck`, `lint`, `32/32` Vitest unit tests, `12/12` Playwright E2E tests, `50/50` Next.js build routes, and `73/73` SQL RLS tables.
+- Documented release candidate status and environment prerequisites in `docs/phases/v3-phase-15.md` (`main` untouched pending owner approval).
+
 ### VSP 3.0 Phase 14 — Advanced Offline PWA & Workspace Builder (2026-11-29)
 - Installed `idb@8.0.4`, `yjs@13.6.33`, and `y-indexeddb@9.0.12`.
 - Added `supabase/migrations/0011_offline_sync_and_builder_rls.sql` (3 RLS-protected tables).
