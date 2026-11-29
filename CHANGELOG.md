@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner (VSP 2.0, VSP 3.0 & VSP 4.0) are do
 
 ## [Unreleased - develop/v4]
 
+### VSP 4.0 Phase 17 — Intelligent Planner, Knowledge & Research (`E15`, `E22`–`E25`) (2026-11-29)
+- Added `supabase/migrations/0014_scheduler_knowledge_research_rls.sql` (5 RLS-protected tables).
+- Implemented `/schedule-inbox` (constraint-aware rescheduler + Eisenhower matrix) and `/library` (bidirectional note links, DOI-verified scholarly references with BibTeX export, portable `vsp-4.0` dry-run import).
+- Added `tests/unit/scheduler-and-research.test.ts` (3 tests; `43/43` total passing).
+
 ### VSP 4.0 Phase 16 — Academic Center & Examination Intelligence (`E09`–`E14`) (2026-11-29)
 - Added `supabase/migrations/0013_academics_and_exams_rls.sql` (7 RLS-protected tables).
 - Implemented `/academics` (semester view, deterministic `/20` & `/4` weighted grade/GPA calculator, conflict-aware timetable preview/undo) and `/exams` (reload-persistent timed exam simulator, oral exam, evidence-driven topic mastery with manual override).
