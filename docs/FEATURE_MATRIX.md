@@ -74,12 +74,12 @@
 | E13 | AI oral examinations | 16 | 35, 40 | `/exams` | `assessment_sessions`, `transcripts` | `Implemented` | Spoken/typed mode, follow-up prompt, transcript log |
 | E14 | Topic mastery tracking | 16 | 13, 24, 40 | `/exams`, `/adaptive` | `question_topic_links`, `mastery_evidence`, `mastery_estimates` | `Verified` | Insufficient-evidence threshold + manual override (`academics-and-exams.test.ts`) |
 | E15 | Automatic calendar rescheduling | 17 | 3, 9, 31, 38, 40 | `/schedule-inbox`, `/calendar` | `schedule_proposals`, `schedule_constraints`, `calendar_events` | `Verified` | Deterministic solver, pinned events preserved, diff & undo (`scheduler-and-research.test.ts`) |
-| E16 | Virtual focus rooms | 18 | 4, 17, 19 | `/campus` | `focus_rooms`, `focus_sessions` | `Not started` | Two browser sessions share synced timer; quiet mode; no forced cameras |
-| E17 | Accountability partners | 18 | 5, 6, 17 | `/campus` | `accountability_links` | `Not started` | Mutual consent, check-ins, instant revoke/block/report |
-| E18 | Multiplayer quizzes | 18 | 15, 17, 18 | `/campus` | `quiz_live_sessions`, `quizzes` | `Not started` | Join codes, server-authoritative scoring, duplicate submission guard |
-| E19 | Public flashcard library | 18 | 13, 20 | `/campus`, `/flashcards` | `public_deck_publications`, `flashcard_decks` | `Not started` | Opt-in publish, attribution, fork with independent review history, moderation |
-| E20 | University communities | 18 | 17, 18, 44 | `/campus` | `study_groups`, `community_reports` | `Not started` | Course/institution groups, moderation roles, report/block, isolated private groups |
-| E21 | Group learning challenges | 18 | 5, 17, 25 | `/campus` | `challenge_events`, `user_achievements` | `Not started` | Opt-in goals, idempotent participation events, privacy-friendly leaderboards |
+| E16 | Virtual focus rooms | 18 | 4, 17, 19 | `/campus` | `focus_rooms`, `focus_sessions` | `Verified` | Synced timer state, quiet mode, no forced cameras (`campus.test.ts`) |
+| E17 | Accountability partners | 18 | 5, 6, 17 | `/campus` | `accountability_links` | `Verified` | Mutual consent & instant revocation (`campus.test.ts`) |
+| E18 | Multiplayer quizzes | 18 | 15, 17, 18 | `/campus` | `quiz_live_sessions`, `quizzes` | `Verified` | Idempotent server-authoritative scoring (`campus.test.ts`) |
+| E19 | Public flashcard library | 18 | 13, 20 | `/campus`, `/flashcards` | `public_deck_publications`, `flashcard_decks` | `Verified` | Opt-in publish, private exclusion, fork attribution (`campus.test.ts`) |
+| E20 | University communities | 18 | 17, 18, 44 | `/campus` | `study_groups`, `community_reports` | `Implemented` | Moderation report queue + private group isolation (`0015` RLS) |
+| E21 | Group learning challenges | 18 | 5, 17, 25 | `/campus` | `challenge_events`, `user_achievements` | `Verified` | Idempotent event ledger + opt-out (`campus.test.ts`) |
 | E22 | Bidirectional note linking | 17 | 12, 28, 41 | `/notes`, `/library` | `note_links`, `notes` | `Verified` | Backlinks, broken link detection, permission-filtered (`scheduler-and-research.test.ts`) |
 | E23 | Eisenhower priority matrix | 17 | 2, 6 | `/schedule-inbox`, `/tasks` | `tasks` | `Verified` | 4-quadrant priority mapping (`scheduler-and-research.test.ts`) |
 | E24 | Academic research assistant | 17 | 8, 36, 37, 45 | `/library` | `research_references` | `Verified` | DOI deduplication, BibTeX export, rejects unverified citations (`scheduler-and-research.test.ts`) |

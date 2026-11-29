@@ -128,6 +128,7 @@ const NAV_SECTIONS = [
       { label: "Exam Center", href: "/exams", icon: Target },
       { label: "Schedule Inbox", href: "/schedule-inbox", icon: Calendar },
       { label: "Research Library", href: "/library", icon: BookOpen },
+      { label: "Study Campus", href: "/campus", icon: Users },
     ],
   },
 ];

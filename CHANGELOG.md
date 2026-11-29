@@ -4,6 +4,11 @@ All notable changes to Virtual Study Partner (VSP 2.0, VSP 3.0 & VSP 4.0) are do
 
 ## [Unreleased - develop/v4]
 
+### VSP 4.0 Phase 18 — Virtual Study Campus (`E16`–`E21`) (2026-11-29)
+- Added `supabase/migrations/0015_virtual_study_campus_rls.sql` (6 RLS-protected tables).
+- Implemented `/campus` (`StudyCampusView`) and `campus-engine.ts` for focus rooms, mutual-consent accountability partners, idempotent multiplayer quizzes, opt-in public flashcard library, community moderation, and group challenges.
+- Added `tests/unit/campus.test.ts` (3 tests; `46/46` total passing).
+
 ### VSP 4.0 Phase 17 — Intelligent Planner, Knowledge & Research (`E15`, `E22`–`E25`) (2026-11-29)
 - Added `supabase/migrations/0014_scheduler_knowledge_research_rls.sql` (5 RLS-protected tables).
 - Implemented `/schedule-inbox` (constraint-aware rescheduler + Eisenhower matrix) and `/library` (bidirectional note links, DOI-verified scholarly references with BibTeX export, portable `vsp-4.0` dry-run import).
