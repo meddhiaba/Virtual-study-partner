@@ -1,11 +1,11 @@
-# AGENTS.md — VSP 3.0 Development Instructions
+# AGENTS.md — VSP 4.0 Development Instructions
 
 ## Project Overview
-**Virtual Study Partner 3.0 (VSP 3.0)** — *Plan smarter. Learn faster. Achieve more.*  
+**Virtual Study Partner 4.0 (VSP 4.0)** — *Plan smarter. Learn faster. Achieve more.*  
 Full-stack Next.js (App Router, Strict TypeScript) + Tailwind CSS + shadcn/ui + Supabase (PostgreSQL, pgvector, Auth, Storage, Realtime) + Vercel AI SDK + Inngest durable workflows.
 
 ## Non-Negotiable Rules
-1. **Branching:** All VSP 3.0 work happens on `develop/v3` (or feature branches merged into `develop/v3`). Never push directly to `main`. `vsp-v1-baseline` preserves VSP 1.0, `develop/v2` and `vsp-v2-phase-*` preserve VSP 2.0, and `vsp-v3-baseline` marks the V3 starting checkpoint.
+1. **Branching:** All VSP 4.0 work happens on `develop/v4` (or feature branches merged into `develop/v4`). Never push directly to `main`. `vsp-v1-baseline` preserves VSP 1.0, `develop/v2` and `vsp-v2-phase-*` preserve VSP 2.0, `develop/v3` and `vsp-v3-phase-*` preserve VSP 3.0, and `vsp-v4-baseline` marks the V4 starting checkpoint (`164f0cb`).
 2. **Scope Boundary:** Responsive desktop/mobile web and installable PWA only. Native Android/iOS, React Native, Expo, and Flutter are explicitly deferred.
 3. **Security First:**
    - Every private/workspace table in `supabase/migrations/` MUST enable Row-Level Security (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY`).

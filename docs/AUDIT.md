@@ -1,28 +1,30 @@
-# VSP 1.0 → VSP 3.0 Security & Codebase Audit (`docs/AUDIT.md`)
+# VSP 1.0 → VSP 4.0 Security & Codebase Audit (`docs/AUDIT.md`)
 
 **Audit Date:** 2026-11-29  
-**Baseline Reference:** `vsp-v1-baseline` (`c6d739732305976b6c3cbac5c619e4e89d8297f2`) | `vsp-v3-baseline` (`191090e`)  
-**Development Branch:** `develop/v3`
+**Baseline References:** `vsp-v1-baseline` (`c6d739732305976b6c3cbac5c619e4e89d8297f2`) | `vsp-v3-baseline` (`191090e`) | `vsp-v4-baseline` (`164f0cb`)  
+**Development Branch:** `develop/v4`
 
 ---
 
-## 1. V1 → V2 Remediation Verification
-All 10 VSP 1.0 findings (`AUD-01` through `AUD-10`) were remediated in V2 by retiring the Angular/Express/MongoDB/Prisma stack and migrating to Next.js App Router + Supabase Auth + PostgreSQL RLS:
-- `AUD-01/02` (unauthenticated/IDOR fiches) → Supabase Auth + RLS on `notes`, `documents`, `workspaces`.
-- `AUD-03` (unauthenticated AI) → `requireAuth()` + workspace quota checks in `/api/ai/chat`.
-- `AUD-04/05` (public `/uploads` & unsafe multer) → private Supabase Storage + signed URLs + Zod validation.
-- `AUD-06` (flashcard IDOR/TOCTOU) → RLS + server-side ownership checks.
-- `AUD-07` (unauthenticated Socket.IO) → Supabase Realtime + server-signed LiveKit tokens.
-- `AUD-08/09` (broken admin & deprecated Gemini) → workspace RBAC + Vercel AI SDK (`gemini-2.5-flash`).
-- `AUD-10` (secrets) → no `.env` secrets in Git history; Zod env validation in `src/lib/env.ts`.
+## 1. V1 → V3 Remediation & Carried-Forward Verification
+All 10 VSP 1.0 findings (`AUD-01` through `AUD-10`) remain remediated on `develop/v4` (branched from verified `vsp-v3-phase-15` at `164f0cb`):
+- **Core Stack:** Next.js `16.4.6` (App Router), React `19.3.0`, strict TypeScript `^5`, Tailwind CSS `4.3.3`, Supabase SSR/Auth/PostgreSQL/pgvector, Vercel AI SDK `6.0.339`, Inngest `4.27.0`, Yjs `13.6.33`, `ts-fsrs` `6.0.1`, `pdf-lib` `1.17.1`.
+- **Verified Baseline Checks (2026-11-29):** `npm run typecheck` (0 errors), `npm run lint` (0 errors), `npm run test` (`10/10` files, `32/32` tests passing), `50` Next.js routes, `11` SQL migrations (`73` RLS-enabled tables).
+- **V3 Controls Preserved:** Central typed tool registry with Zod schemas, payload-bound action approvals, run budgets & workspace kill switch, principal-filtered KB & memory retrieval, consent-gated meeting transcription, OAuth state/PKCE & token revocation, partitioned IndexedDB offline outbox, and JSON-only AI workspace blueprints.
 
-## 2. V2 → V3 Gap & Attack Surface Audit
-Inspecting the V2 codebase (`develop/v2` at `191090e`) reveals the following areas to address in V3:
-1. **Persistence Parity:** Several V2 UI modules use `use-local-crud.ts` (`localStorage`) as an offline/local-dev fallback when Supabase credentials are absent. V3 must maintain clean server-backed APIs/actions while upgrading local storage to a partitioned, conflict-safe IndexedDB outbox + Yjs CRDTs (Phase 14) that clears sensitive caches on logout.
-2. **Next.js Middleware Deprecation Notice:** `src/middleware.ts` triggers Next.js 16 deprecation guidance; verify compatibility and keep auth/session refresh clean.
-3. **New V3 Attack Surfaces:**
-   - **Autonomous Agents & Multi-Agent Delegation (Features 37, 43):** Prompt injection via retrieved documents/webpages attempting unauthorized tool calls, budget exhaustion, or privilege escalation. Mitigated via central typed tool registry, Zod schemas, explicit approval tokens bound to payload + expiry, and no shell/raw SQL/arbitrary URL access.
-   - **Workflow Automation (Feature 38):** Cyclic graphs, duplicate webhook/event triggers, stale approvals. Mitigated via DAG cycle detection before publish, idempotency keys, and Inngest durable execution.
-   - **Long-Term Memory & Personal KB (Features 39, 45):** Cross-tenant retrieval leakage or stale embeddings after deletion. Mitigated via principal-filtered `pgvector` queries and cascading deletion invalidation.
-   - **Meeting Intelligence (Feature 42):** Recording/transcription without participant consent. Mitigated via explicit `meeting_consents` gate before transcription starts.
-   - **Integration Marketplace (Feature 44):** OAuth CSRF, overly broad scopes, unverified webhooks. Mitigated via state/PKCE checks, server-only encrypted token storage, least-privilege scopes, and webhook signature verification.
+## 2. V4 New Attack Surfaces & Architectural Risks (E01–E27)
+1. **Learning Studio & Media Generation (E01–E08):**
+   - *Risk:* Unauthorized voice cloning, unconsented live microphone recording, cross-user leakage of cached audio/PPTX/cheat-sheet artifacts, or private homework images sent to unapproved vision endpoints.
+   - *Mitigation:* Common artifact-generation pipeline with `user_id`/`workspace_id` scoped cache keys (content hash + prompt/model version + locale), explicit recording consent gates, no voice cloning without consent, and strict provider allowlists.
+2. **Academic Center & Timed/Oral Assessments (E09–E14):**
+   - *Risk:* Client-side timer tampering on mock exams, duplicate submission score inflation, or presenting AI mastery estimates as official institutional grades.
+   - *Mitigation:* Server-authoritative `assessment_sessions` deadlines and idempotent submission scoring; explicit UI labeling distinguishing self-practice/formative estimates from official grades.
+3. **Intelligent Scheduler & Research Assistant (E15, E22–E25):**
+   - *Risk:* Automatic rescheduling silently moving pinned events or overwriting external calendars; fabricated scholarly citations; private note titles leaking via shared backlink graphs; malformed/credential-leaking workspace exports/imports.
+   - *Mitigation:* Deterministic constraint-aware scheduler with preview diffs, undo, and approval gates; identifier-verified scholarly references (Crossref/OpenAlex) that never invent DOIs or full-text claims; permission-filtered backlinks; versioned import/export excluding credentials.
+4. **Virtual Study Campus (E16–E21):**
+   - *Risk:* Forced camera/audio in focus rooms, unconsented accountability sharing, multiplayer quiz duplicate-submission point farming, copyrighted deck scraping, or unverified university affiliation claims.
+   - *Mitigation:* Opt-in rooms with explicit media controls, mutual consent + instant revoke for accountability partners, server-authoritative quiz scoring with idempotency keys, explicit publication/licensing + moderation/report/block controls.
+5. **Multilingual RTL & Low-Bandwidth Mode (E26–E27):**
+   - *Risk:* Broken RTL layout/overflow in Arabic, XSS via interpolated translations, or indiscriminate caching of sensitive data in low-bandwidth mode.
+   - *Mitigation:* `next-intl` typed message catalogs, logical CSS properties (`ms-`, `me-`, `ps-`, `pe-`), `dir="rtl"` validation in Playwright, and partitioned opt-in caching.

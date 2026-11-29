@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes to Virtual Study Partner (VSP 2.0 & VSP 3.0) are documented in this file.
+All notable changes to Virtual Study Partner (VSP 2.0, VSP 3.0 & VSP 4.0) are documented in this file.
 
-## [Unreleased - develop/v3]
+## [Unreleased - develop/v4]
+
+### VSP 4.0 Phase 0 — Repository Audit & Environment Preparation (2026-11-29)
+- Branched `develop/v4` from verified `vsp-v3-phase-15` (`164f0cb`) and tagged `vsp-v4-baseline`, keeping `vsp-v1-baseline`, `develop/v2`, `develop/v3`, and `main` untouched.
+- Verified baseline `typecheck`, `lint`, and `32/32` Vitest unit tests on `develop/v4`.
+- Evaluated V4 candidate packages (`pptxgenjs@4.0.1`, `pdfjs-dist@6.5.438`, `next-intl@4.16.2`, `@axe-core/playwright@4.14.1`) and verified live MCPs (`context7_context7`, `supabase_mcp`, `sentry_sentry`, `figma_figma`).
+- Authored VSP 4.0 documentation (`AUDIT.md`, `PRD.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `SECURITY.md`, `TOOLS.md`, `MIGRATION.md`, `BENCHMARKS.md`, `FEATURE_MATRIX.md` with 74 tracked requirements, `PROGRESS.md`, `docs/phases/v4-phase-00.md`).
+
+## [VSP 3.0 - develop/v3]
 
 ### VSP 3.0 Phase 15 — Production Readiness & Release Candidate (2026-11-29)
 - Added `tests/e2e/v3-surfaces.spec.ts` covering all 9 V3 hubs at desktop and 375px mobile widths.

@@ -1,24 +1,25 @@
-# VSP 3.0 Implementation Progress (`docs/PROGRESS.md`)
+# VSP 4.0 Implementation Progress (`docs/PROGRESS.md`)
 
-**Active Branch:** `develop/v3`  
+**Active Branch:** `develop/v4`  
 **V1 Baseline Tag:** `vsp-v1-baseline` (`c6d739732305976b6c3cbac5c619e4e89d8297f2`)  
 **V3 Baseline Tag:** `vsp-v3-baseline` (`191090ebab065d3cc30a28898c79c3fecffa5cfa`)  
-**Phase 12 Preserved Commit:** `e153774`
+**V4 Baseline Tag:** `vsp-v4-baseline` (`164f0cb` — `vsp-v3-phase-15`)
 
-## Phase Status Overview (VSP 3.0)
+## Phase Status Overview (VSP 4.0 — Phases 0–20)
 
 | Phase | Title | Status | Checkpoint Tag | Notes |
 |---|---|---|---|---|
-| Phase 0 | Repository audit & environment preparation | `Verified` | `vsp-v3-phase-00` | V2 reconciled, `develop/v3` created, 15 V3 docs authored, MCPs & V3 packages verified |
-| Phases 1–10 | Carried-forward V2 foundation, productivity, learning, AI, collab, visuals, analytics, integrations | `Verified` | `vsp-v3-phases-01-10` | 40/40 Next.js routes built, 18/18 Vitest passed, typecheck & lint passed |
-| Phase 11 | Personal intelligence & adaptive learning | `Verified` | `vsp-v3-phase-11` | Features 39, 40, 41, 45; `0008` RLS migration; 22/22 tests; 44/44 routes |
-| Phase 12 | Agents & workflow automation | `Verified` | `vsp-v3-phase-12` | Features 37, 38, 43; Inngest 4.27.0; `0009` RLS migration; 27/27 tests; 47/47 routes |
-| Phase 13 | Integration marketplace & meeting intelligence | `Verified` | `vsp-v3-phase-13` | Features 42, 44; `0010` RLS migration; 29/29 tests; 48/48 routes |
-| Phase 14 | Advanced offline PWA & workspace builder | `Verified` | `vsp-v3-phase-14` | Features 46, 47; Yjs + idb; `0011` RLS migration; 32/32 tests; 50/50 routes |
-| Phase 15 | Production readiness | `Verified` | `vsp-v3-phase-15` | 32/32 Vitest, 12/12 Playwright E2E, 50/50 routes, 73/73 RLS tables; RC ready on `develop/v3` |
+| Phase 0 | Repository audit & environment preparation | `Verified` | `vsp-v4-phase-00` | `develop/v4` branched from `164f0cb`; V4 specs, benchmarks & 74-row matrix authored; MCPs & candidate packages verified |
+| Phases 1–14 | Carried-forward V2 & V3 foundation (Features 1–47) | `Verified` | `vsp-v3-phase-15` | 50 Next.js routes, 11 SQL RLS migrations (73 tables), `typecheck`, `lint`, `32/32` Vitest, `12/12` E2E |
+| Phase 15 | Learning Studio & AI tutoring (`E01`–`E08`) | `Not started` | — | Pending |
+| Phase 16 | Academic center & exam intelligence (`E09`–`E14`) | `Not started` | — | Pending |
+| Phase 17 | Intelligent planner, knowledge & research (`E15`, `E22`–`E25`) | `Not started` | — | Pending |
+| Phase 18 | Virtual Study Campus (`E16`–`E21`) | `Not started` | — | Pending |
+| Phase 19 | Inclusive UX & competitive validation (`E26`–`E27`) | `Not started` | — | Pending |
+| Phase 20 | Production readiness & release candidate | `Not started` | — | Pending |
 
-## V3 Phase 0 Summary (2026-11-29)
-- **Completed:** Branched `develop/v3` from `develop/v2` (`191090e`), preserved uncommitted Phase 12 design refresh (`e153774`), tagged `vsp-v3-baseline`, verified `typecheck`, `lint`, and `18/18` Vitest unit tests.
-- **Tools Verified:** `supabase_mcp`, `context7_context7`, `sentry_sentry`, `figma_figma`, `postman_postman`; npm packages `inngest@4.27.0`, `yjs@13.6.33`, `y-indexeddb@9.0.12`, `promptfoo@0.126.0`, `idb@8.0.4`.
-- **Blockers:** `gh` CLI / GitHub MCP absent (using `git` CLI); `vercel-plugin_vercel` awaiting user sign-in; live `.env.local` credentials not present in repo (using `.env.example` + local fallback + Supabase migrations).
-- **Next Priorities:** Reconcile V2 Phases 1–10 (`npm run build` + carried-forward evidence), then begin Phase 11 (Personal KB, Long-Term Memory, Second Brain, Adaptive Learning).
+## V4 Phase 0 Summary (2026-11-29)
+- **Completed:** Created `develop/v4` from `vsp-v3-phase-15` (`164f0cb`), tagged `vsp-v4-baseline`, verified `typecheck`, `lint`, and `32/32` Vitest unit tests, and authored V4 documentation (`AUDIT.md`, `PRD.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `SECURITY.md`, `TOOLS.md`, `MIGRATION.md`, `BENCHMARKS.md`, `FEATURE_MATRIX.md`, `docs/phases/v4-phase-00.md`).
+- **Tools Verified:** `context7_context7`, `supabase_mcp`, `sentry_sentry`, `figma_figma`, `postman_postman`; V4 candidates checked via npm (`pptxgenjs@4.0.1`, `pdfjs-dist@6.5.438`, `next-intl@4.16.2`, `@axe-core/playwright@4.14.1`).
+- **Blockers:** `gh` CLI / GitHub MCP absent (using `git` CLI); `vercel-plugin_vercel` awaiting user sign-in; live `.env.local` credentials not present in repo.
+- **Next Priorities:** Begin **Phase 15 — Learning Studio & AI tutoring (`E01`–`E08`)**.
